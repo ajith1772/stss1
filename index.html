@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCERT Kerala Social Science (Class 5, 6 &amp; 7 — EM &amp; MM) SA-II 2025-2026</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans Malayalam", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Invisible Top Sensor & Subtle Reveal Tab */
+    .top-hover-sensor {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 24px;
+      z-index: 95;
+    }
+
+    .header-reveal-tab {
+      position: fixed;
+      top: 0; left: 50%;
+      transform: translateX(-50%) translateY(-100%);
+      background: rgba(30, 58, 138, 0.92);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 16px 5px;
+      border-radius: 0 0 12px 12px;
+      cursor: pointer;
+      z-index: 96;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      user-select: none;
+    }
+
+    .header-reveal-tab.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 0.9;
+      pointer-events: auto;
+    }
+
+    .header-reveal-tab:hover { opacity: 1; background: var(--primary); }
+
+    /* Auto-Hide / Unhide Header */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(30, 58, 138, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.2);
+      z-index: 100;
+      transform: translateY(0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .topbar.header-hidden {
+      transform: translateY(-108%);
+      pointer-events: none;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-title { font-size: 0.98rem; font-weight: 700; }
+    .topbar-sub { font-size: 0.8rem; opacity: 0.88; margin-top: 1px; }
+
+    .topbar-controls, .paper-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-top:hover { background: rgba(255,255,255,0.28); }
+    .btn-top.pinned { background: #0f766e; border-color: #5eead4; }
+
+    .paper-pill {
+      background: rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .paper-pill:hover { background: rgba(255,255,255,0.26); color: #fff; }
+    .paper-pill.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Slide Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 106px 16px 86px;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 960px;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      padding: 30px 34px;
+      animation: fadeSlide 0.24s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .or-badge { background: #fef3c7; color: #92400e; margin-left: 8px; }
+
+    /* Cover Paper Header */
+    .paper-header {
+      text-align: center;
+      border-bottom: 3px double var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .paper-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .code-box {
+      background: var(--text);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-size: 0.94rem;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .paper-header h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 4px; }
+    .paper-header h2 { font-size: 1.12rem; color: #334155; font-weight: 600; margin-bottom: 6px; }
+    .paper-header h3 { font-size: 1.32rem; color: var(--accent); letter-spacing: 0.8px; }
+
+    .paper-info-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 700;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.98rem;
+    }
+
+    .instructions-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+    .instructions-box h4 { font-size: 1.04rem; margin-bottom: 10px; color: var(--primary); }
+    .instructions-box ul { padding-left: 20px; line-height: 1.75; }
+
+    /* Questions */
+    .main-question {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.6;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .sub-q-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .sub-q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      margin: 10px 0 14px 16px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .statement-list {
+      margin: 10px 0 12px 24px;
+      line-height: 1.7;
+      font-size: 0.96rem;
+    }
+
+    .word-oval {
+      display: inline-block;
+      border: 2px solid #334155;
+      border-radius: 999px;
+      padding: 12px 30px;
+      margin: 8px 0 14px;
+      background: #fff;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.65;
+    }
+
+    .word-box {
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin: 10px 0 14px;
+      background: #fff;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .news-box {
+      border: 1.5px solid #475569;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 10px 0 14px;
+      background: #fff;
+      line-height: 1.65;
+    }
+    .news-box h5 {
+      text-align: center;
+      font-size: 1.04rem;
+      text-decoration: underline;
+      margin-bottom: 8px;
+    }
+
+    .headlines-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 10px 0 14px;
+    }
+    .headline-card {
+      border: 1.5px solid #334155;
+      background: #fff;
+      padding: 12px 14px;
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    table.q-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+    table.q-table th, table.q-table td {
+      border: 1.5px solid #64748b;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.q-table th { background: #e2e8f0; font-weight: 700; text-align: center; }
+
+    .diagram-wrap {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0 16px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .diagram-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Answer Toggle */
+    .ans-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .ans-toggle-btn:hover { background: var(--primary); }
+    .ans-toggle-btn.open { background: var(--accent); }
+
+    .answer-box {
+      display: none;
+      margin-top: 12px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #134e4a;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .answer-box.visible { display: block; animation: fadeSlide 0.2s ease; }
+    .answer-box strong.ans-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .answer-box ul { padding-left: 20px; margin-top: 4px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(6px);
+      border-top: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 80;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .dot-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dot-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 680px) {
+      .stage { padding: 122px 10px 84px; }
+      .slide { padding: 18px 14px; }
+      .slide-dots { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Auto-Hide Header Sensor & Reveal Pull-Tab -->
+  <div class="top-hover-sensor" id="topSensor" aria-hidden="true"></div>
+  <div class="header-reveal-tab" id="revealTab" onclick="showHeader(true)">▼ Menu &amp; Classes</div>
+
+  <!-- Auto-Hide / Unhide Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-row">
+      <div>
+        <div class="topbar-title" id="headerTitle">Samagra Shiksha Kerala — Social Science (SA-II 2025–2026)</div>
+        <div class="topbar-sub" id="slideCounter">Slide 1 of 10</div>
+      </div>
+      <div class="topbar-controls">
+        <button class="btn-top" onclick="toggleSlideAnswers(true)">Show All Answers</button>
+        <button class="btn-top" onclick="toggleSlideAnswers(false)">Hide All Answers</button>
+        <button class="btn-top" id="pinBtn" onclick="togglePinHeader()">Auto-Hide: ON</button>
+      </div>
+    </div>
+    <div class="paper-tabs" id="paperTabs"></div>
+  </header>
+
+  <main class="stage">
+    <section class="slide" id="slideContainer"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">&larr; Previous</button>
+    <div class="slide-dots" id="slideDots"></div>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next &rarr;</button>
+  </nav>
+
+  <script>
+    /* =====================================================================
+       1. CLEAN VECTOR GRAPHICS / DIAGRAM GENERATORS (EXACT EM & MM)
+       ===================================================================== */
+
+    function svgEmblem() {
+      return `<svg width="50" height="50" viewBox="0 0 64 64" aria-label="Samagra Shiksha Kerala Emblem">
+        <circle cx="32" cy="32" r="29" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path d="M16 42 Q32 34 48 42 L48 47 Q32 39 16 47 Z" fill="#0f766e"/>
+        <path d="M18 36 Q32 28 46 36" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="32" cy="21" r="6" fill="#f59e0b"/>
+        <path d="M32 10 L32 13 M22 14 L24 16 M42 14 L40 16 M18 21 L21 21 M43 21 L46 21" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function svgThanimaSketch(lang) {
+      const L = lang === 'ml'
+        ? { airport: 'വിമാനത്താവളം', tree: 'മരം', house: 'വീട്', rail: 'റെയിൽവെ ലൈൻ', pond: 'കുളം', river: 'നദി' }
+        : { airport: 'Airport', tree: 'Tree', house: 'House', rail: 'Railway line', pond: 'Pond', river: 'River' };
+
+      return `<div class="diagram-wrap"><svg viewBox="0 0 620 360" width="580" role="img" aria-label="Thanima Home and Surroundings Sketch">
+        <rect x="4" y="4" width="612" height="352" fill="#fafafa" stroke="#1e293b" stroke-width="1.6"/>
+        <!-- North Arrow Cross -->
+        <g transform="translate(86, 48)" stroke="#0f172a" stroke-width="2">
+          <line x1="0" y1="-22" x2="0" y2="22"/>
+          <line x1="-22" y1="0" x2="22" y2="0"/>
+          <text x="0" y="-26" font-size="13" font-weight="800" text-anchor="middle" stroke="none" fill="#0f172a">N</text>
+        </g>
+
+        <!-- Airport (Top Center) -->
+        <g transform="translate(230, 20)">
+          <rect x="8" y="4" width="76" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="4,4 46,-10 88,4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="16" y="12" width="12" height="10" fill="#fff" stroke="#334155"/>
+          <rect x="36" y="12" width="12" height="10" fill="#fff" stroke="#334155"/>
+          <rect x="56" y="12" width="12" height="10" fill="#fff" stroke="#334155"/>
+          <!-- Airplane -->
+          <ellipse cx="46" cy="52" rx="34" ry="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+          <polygon points="36,46 46,32 58,46" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+          <polygon points="36,57 44,68 54,57" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+          <polygon points="75,50 85,40 82,52" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+          <circle cx="30" cy="52" r="2" fill="#0f172a"/><circle cx="38" cy="52" r="2" fill="#0f172a"/>
+          <circle cx="46" cy="52" r="2" fill="#0f172a"/><circle cx="54" cy="52" r="2" fill="#0f172a"/>
+          <text x="46" y="84" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f172a">${L.airport}</text>
+        </g>
+
+        <!-- Tree (Middle Left) -->
+        <g transform="translate(95, 130)">
+          <path d="M-9,52 L-7,15 L7,15 L9,52 Z" fill="#a16207" stroke="#1e293b" stroke-width="1.4"/>
+          <path d="M-28,22 C-42,14 -38,-8 -20,-10 C-18,-26 14,-28 20,-12 C38,-12 42,10 26,20 C24,28 -24,28 -28,22 Z" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.5"/>
+          <path d="M-12,-2 Q-2,-10 8,-2 M-18,10 Q-8,4 2,10" fill="none" stroke="#15803d" stroke-width="1.2"/>
+          <text x="-44" y="48" font-size="12.5" font-weight="700" text-anchor="end" fill="#0f172a">${L.tree}</text>
+        </g>
+
+        <!-- House (Middle Center) -->
+        <g transform="translate(250, 128)">
+          <!-- Smoke & Chimney -->
+          <rect x="46" y="-8" width="12" height="22" fill="#94a3b8" stroke="#1e293b" stroke-width="1.3"/>
+          <path d="M52,-12 C48,-24 62,-26 58,-38" fill="none" stroke="#64748b" stroke-width="1.5"/>
+          <!-- Roof -->
+          <polygon points="0,24 22,-4 66,-4 86,24" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/>
+          <polygon points="0,24 22,-4 42,24" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
+          <!-- Walls -->
+          <rect x="4" y="24" width="36" height="44" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+          <rect x="40" y="24" width="42" height="44" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+          <!-- Round Window, Door, Square Window -->
+          <circle cx="22" cy="14" r="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.2"/>
+          <line x1="16" y1="14" x2="28" y2="14" stroke="#1e293b"/><line x1="22" y1="8" x2="22" y2="20" stroke="#1e293b"/>
+          <rect x="16" y="42" width="13" height="26" fill="#92400e" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="50" y="34" width="18" height="16" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="59" y1="34" x2="59" y2="50" stroke="#1e293b"/><line x1="50" y1="42" x2="68" y2="42" stroke="#1e293b"/>
+          <!-- Bushes -->
+          <path d="M-8,68 C-12,56 4,54 8,68 M76,68 C80,54 96,56 92,68" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="58" y="88" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f172a">${L.house}</text>
+        </g>
+
+        <!-- Railway Line (Right Vertical Strip) -->
+        <g transform="translate(465, 16)">
+          <rect x="0" y="0" width="46" height="190" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+          <line x1="14" y1="4" x2="14" y2="186" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="32" y1="4" x2="32" y2="186" stroke="#0f172a" stroke-width="2.2"/>
+          <g stroke="#334155" stroke-width="2">
+            <line x1="9" y1="14" x2="37" y2="14"/><line x1="9" y1="30" x2="37" y2="30"/>
+            <line x1="9" y1="46" x2="37" y2="46"/><line x1="9" y1="62" x2="37" y2="62"/>
+            <line x1="9" y1="78" x2="37" y2="78"/><line x1="9" y1="94" x2="37" y2="94"/>
+            <line x1="9" y1="110" x2="37" y2="110"/><line x1="9" y1="126" x2="37" y2="126"/>
+            <line x1="9" y1="142" x2="37" y2="142"/><line x1="9" y1="158" x2="37" y2="158"/>
+            <line x1="9" y1="174" x2="37" y2="174"/>
+          </g>
+          <!-- Shrubs alongside -->
+          <circle cx="-8" cy="24" r="6" fill="#dcfce7" stroke="#334155"/><circle cx="-7" cy="70" r="7" fill="#dcfce7" stroke="#334155"/>
+          <circle cx="-8" cy="130" r="6" fill="#dcfce7" stroke="#334155"/><circle cx="55" cy="40" r="7" fill="#dcfce7" stroke="#334155"/>
+          <circle cx="55" cy="104" r="6" fill="#dcfce7" stroke="#334155"/><circle cx="54" cy="160" r="7" fill="#dcfce7" stroke="#334155"/>
+          <text x="23" y="210" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f172a">${L.rail}</text>
+        </g>
+
+        <!-- Pond (Bottom Left, directly South of Tree) -->
+        <g transform="translate(105, 250)">
+          <path d="M-46,4 C-52,-18 -20,-30 12,-28 C44,-26 56,-6 44,12 C32,26 -38,24 -46,4 Z" fill="#dbeafe" stroke="#1e293b" stroke-width="1.5"/>
+          <ellipse cx="-14" cy="-6" rx="10" ry="5" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <ellipse cx="14" cy="2" rx="12" ry="6" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <path d="M-24,10 Q0,16 24,10" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="-48" y="34" font-size="12.5" font-weight="700" text-anchor="end" fill="#0f172a">${L.pond}</text>
+        </g>
+
+        <!-- River (South of House & South of Railway Line) -->
+        <path d="M 110,342 Q 190,268 300,295 T 555,240 L 585,262 Q 445,326 310,318 T 145,352 Z"
+              fill="#bfdbfe" stroke="#1e293b" stroke-width="1.5"/>
+        <path d="M 165,332 Q 210,298 250,305 M 330,308 Q 380,312 430,296 M 475,282 Q 520,266 552,250"
+              fill="none" stroke="#2563eb" stroke-width="1.3" stroke-linecap="round"/>
+        <text x="488" y="318" font-size="12.5" font-weight="700" fill="#0f172a">${L.river}</text>
+      </svg></div>`;
+    }
+
+    function svgBoundarySymbols() {
+      const box = (inner) => `<svg viewBox="0 0 240 34" width="210" style="display:inline-block;vertical-align:middle;"><rect x="2" y="2" width="236" height="30" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>${inner}</svg>`;
+      return `<div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 14px;">
+        <div><strong>A.</strong> ${box('<line x1="14" y1="17" x2="105" y2="17" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6,5"/>')}</div>
+        <div><strong>B.</strong> ${box('<line x1="14" y1="17" x2="105" y2="17" stroke="#0f172a" stroke-width="1.8"/>')}</div>
+        <div><strong>C.</strong> ${box('<path d="M14,12 Q30,17 44,22 M14,22 Q30,17 44,12" fill="none" stroke="#475569" stroke-width="1.8"/>')}</div>
+        <div><strong>D.</strong> ${box('<line x1="14" y1="17" x2="105" y2="17" stroke="#0f172a" stroke-width="4.5"/>')}</div>
+      </div>`;
+    }
+
+    function svgIndiaMap(lang) {
+      const ml = lang === 'ml';
+      const T = ml ? {
+        title: 'ഇന്ത്യ', cap: 'രാജ്യതലസ്ഥാനം', hq: 'സംസ്ഥാന/കേന്ദ്രഭരണ പ്രദേശ തലസ്ഥാനം',
+        ut: 'കേന്ദ്രഭരണ പ്രദേശം', intl: 'അന്താരാഷ്ട്ര അതിർത്തി', state: 'സംസ്ഥാന അതിർത്തി',
+        afg: 'അഫ്ഗാനിസ്ഥാൻ', pak: 'പാകിസ്ഥാൻ', china: 'ചൈന', nep: 'നേപ്പാൾ', bhu: 'ഭൂട്ടാൻ',
+        ban: 'ബംഗ്ലാദേശ്', mya: 'മ്യാൻമാർ', sl: 'ശ്രീലങ്ക',
+        arab: 'അറബിക്കടൽ', bob: 'ബംഗാൾ ഉൾക്കടൽ', indoc: 'ഇന്ത്യൻ മഹാസമുദ്രം',
+        jk: 'ജമ്മു കാശ്മീർ', lad: 'ലഡാക്ക്', raj: 'രാജസ്ഥാൻ', guj: 'ഗുജറാത്ത്', mah: 'മഹാരാഷ്ട്ര',
+        mp: 'മധ്യപ്രദേശ്', up: 'ഉത്തർപ്രദേശ്', bih: 'ബിഹാർ', wb: 'പശ്ചിമ ബംഗാൾ', od: 'ഒഡീഷ',
+        tel: 'തെലങ്കാന', ap: 'ആന്ധ്രാപ്രദേശ്', kar: 'കർണാടക', ker: 'കേരളം', tn: 'തമിഴ്നാട്',
+        delhi: 'ന്യൂഡൽഹി', tvm: 'തിരുവനന്തപുരം', che: 'ചെന്നൈ', blr: 'ബെംഗളൂരു', mum: 'മുംബൈ',
+        hyd: 'ഹൈദരാബാദ്', kol: 'കൊൽക്കത്ത', jai: 'ജയ്പൂർ', bho: 'ഭോപ്പാൽ', lko: 'ലഖ്നൗ',
+        lak: 'ലക്ഷദ്വീപ്', an: 'ആൻഡമാൻ നിക്കോബാർ ദ്വീപുകൾ', kav: 'കവരത്തി', pb: 'പോർട്ട് ബ്ലെയർ'
+      } : {
+        title: 'INDIA', cap: 'National Capital', hq: 'State / UT Headquarter',
+        ut: 'Union Territory (Italics)', intl: 'International Boundary', state: 'State Boundary',
+        afg: 'AFGHANISTAN', pak: 'PAKISTAN', china: 'CHINA', nep: 'NEPAL', bhu: 'BHUTAN',
+        ban: 'BANGLADESH', mya: 'MYANMAR', sl: 'SRI LANKA',
+        arab: 'ARABIAN SEA', bob: 'BAY OF BENGAL', indoc: 'INDIAN OCEAN',
+        jk: 'Jammu & Kashmir', lad: 'Ladakh', raj: 'Rajasthan', guj: 'Gujarat', mah: 'Maharashtra',
+        mp: 'Madhya Pradesh', up: 'Uttar Pradesh', bih: 'Bihar', wb: 'West Bengal', od: 'Odisha',
+        tel: 'Telangana', ap: 'Andhra Pradesh', kar: 'Karnataka', ker: 'Kerala', tn: 'Tamil Nadu',
+        delhi: 'New Delhi', tvm: 'Thiruvananthapuram', che: 'Chennai', blr: 'Bengaluru', mum: 'Mumbai',
+        hyd: 'Hyderabad', kol: 'Kolkata', jai: 'Jaipur', bho: 'Bhopal', lko: 'Lucknow',
+        lak: 'Lakshadweep', an: 'Andaman & Nicobar Islands', kav: 'Kavaratti', pb: 'Port Blair'
+      };
+
+      return `<div class="diagram-wrap"><svg viewBox="0 0 640 520" width="580" role="img" aria-label="Political Map of India">
+        <rect x="6" y="6" width="628" height="508" fill="#eff6ff" stroke="#0f172a" stroke-width="2"/>
+
+        <!-- Surrounding Landmasses (Pakistan, China, Myanmar, Bangladesh) -->
+        <path d="M 8,8 L 195,8 L 195,48 L 175,68 L 154,104 L 138,136 L 146,184 L 122,202 L 106,214 L 8,214 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+        <path d="M 220,8 L 634,8 L 634,150 L 545,146 L 495,126 L 435,145 L 385,155 L 310,130 L 245,75 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+        <path d="M 480,155 L 634,150 L 634,340 L 540,340 L 515,280 L 495,245 L 478,225 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+
+        <!-- India Outer Boundary -->
+        <path id="india-outline" d="M 190,62 L 210,36 L 244,54 L 265,78 L 254,104 L 274,132
+                 L 302,152 L 340,164 L 380,174 L 378,152 L 392,152 L 392,172 L 430,170
+                 L 450,148 L 485,134 L 502,152 L 488,174 L 474,200 L 456,238 L 444,238
+                 L 438,212 L 424,208 L 418,192 L 398,192 L 395,178 L 384,178 L 380,206
+                 L 388,232 L 370,242 L 348,256 L 325,278 L 296,304 L 278,325 L 272,366
+                 L 268,396 L 258,422 L 236,438
+                 L 220,414 L 204,376 L 190,336 L 174,284
+                 L 174,254 L 164,268 L 146,262 L 138,244 L 154,234 L 134,234 L 116,222 L 118,210
+                 L 140,198 L 142,166 L 168,140 L 186,118 L 196,94 Z"
+              fill="#ffffff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+
+        <!-- Nepal & Bhutan -->
+        <path d="M 274,132 L 308,138 L 348,152 L 378,152 L 380,174 L 340,164 L 302,152 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="1.4"/>
+        <path d="M 392,154 L 412,150 L 430,154 L 430,170 L 392,172 Z" fill="#fce7f3" stroke="#0f172a" stroke-width="1.4"/>
+        <!-- Bangladesh -->
+        <path d="M 380,206 L 384,178 L 395,178 L 398,192 L 418,192 L 424,208 L 438,212 L 434,238 L 418,234 L 404,232 L 388,232 Z" fill="#dcfce7" stroke="#0f172a" stroke-width="1.4"/>
+
+        <!-- Internal State Boundaries (Dashed) -->
+        <g fill="none" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3">
+          <!-- J&K / Ladakh -->
+          <path d="M 190,74 L 222,72 L 234,94 L 202,98"/>
+          <!-- Himachal / Punjab / Haryana / UK -->
+          <path d="M 196,94 L 236,104 L 254,104"/>
+          <path d="M 176,132 L 216,136 L 236,104"/>
+          <path d="M 226,120 L 256,126"/>
+          <!-- Rajasthan -->
+          <path d="M 142,166 L 212,158 L 222,202 L 194,224 L 140,198"/>
+          <!-- Gujarat -->
+          <path d="M 140,198 L 194,224 L 174,254"/>
+          <!-- UP & Bihar & MP -->
+          <path d="M 222,154 L 274,132"/>
+          <path d="M 218,186 L 296,194 L 326,172"/>
+          <path d="M 326,172 L 326,216 L 378,208"/>
+          <path d="M 194,224 L 288,236 L 312,216"/>
+          <!-- Maharashtra, Chhattisgarh, Odisha, WB -->
+          <path d="M 174,254 L 266,256 L 288,236"/>
+          <path d="M 288,236 L 298,292 L 326,276"/>
+          <path d="M 326,216 L 344,244 L 370,242"/>
+          <path d="M 300,264 L 348,256"/>
+          <!-- South India: Telangana, AP, Karnataka, Kerala, TN -->
+          <path d="M 184,302 L 246,304 L 274,284"/>
+          <path d="M 246,304 L 278,325"/>
+          <path d="M 190,336 L 236,348 L 266,348"/>
+          <path d="M 204,376 L 230,382 L 236,438"/>
+          <path d="M 230,382 L 268,378"/>
+        </g>
+
+        <!-- Shade Kerala & Neighbours lightly for clarity -->
+        <path d="M 204,376 L 230,382 L 236,438 L 220,414 Z" fill="#d1fae5" opacity="0.65"/>
+
+        <!-- Capitals & Markers -->
+        <!-- National Capital: New Delhi -->
+        <rect x="220" y="148" width="8" height="8" fill="#dc2626" stroke="#0f172a" stroke-width="1"/>
+        <text x="233" y="154" font-size="9.5" font-weight="800" fill="#dc2626">${T.delhi}</text>
+
+        <!-- State Capitals -->
+        <g fill="#0f172a" font-size="8.5" font-weight="600">
+          <circle cx="192" cy="180" r="2.5"/><text x="186" y="176" text-anchor="end">${T.jai}</text>
+          <circle cx="268" cy="170" r="2.5"/><text x="268" y="165" text-anchor="middle">${T.lko}</text>
+          <circle cx="240" cy="224" r="2.5"/><text x="240" y="219" text-anchor="middle">${T.bho}</text>
+          <circle cx="176" cy="284" r="2.5"/><text x="170" y="287" text-anchor="end">${T.mum}</text>
+          <circle cx="372" cy="228" r="2.5"/><text x="366" y="230" text-anchor="end">${T.kol}</text>
+          <circle cx="242" cy="322" r="2.5"/><text x="242" y="317" text-anchor="middle">${T.hyd}</text>
+          <circle cx="222" cy="364" r="2.5"/><text x="222" y="359" text-anchor="middle">${T.blr}</text>
+          <circle cx="268" cy="364" r="2.5"/><text x="275" y="366" text-anchor="start">${T.che}</text>
+          <circle cx="224" cy="424" r="2.8" fill="#0f766e"/><text x="218" y="432" text-anchor="end" font-weight="800" fill="#0f766e">${T.tvm}</text>
+        </g>
+
+        <!-- State Names -->
+        <g fill="#334155" font-size="8.5" font-weight="700" text-anchor="middle">
+          <text x="206" y="88">${T.jk}</text>
+          <text x="234" y="75">${T.lad}</text>
+          <text x="176" y="196">${T.raj}</text>
+          <text x="155" y="232">${T.guj}</text>
+          <text x="252" y="206">${T.up}</text>
+          <text x="348" y="196">${T.bih}</text>
+          <text x="248" y="244">${T.mp}</text>
+          <text x="224" y="282">${T.mah}</text>
+          <text x="342" y="274">${T.od}</text>
+          <text x="250" y="338">${T.tel}</text>
+          <text x="260" y="354">${T.ap}</text>
+          <text x="212" y="346">${T.kar}</text>
+          <text x="214" y="400" fill="#0f766e" font-weight="800">${T.ker}</text>
+          <text x="250" y="402">${T.tn}</text>
+        </g>
+
+        <!-- Neighbouring Countries -->
+        <g fill="#475569" font-size="9.5" font-weight="800" text-anchor="middle">
+          <text x="65" y="60">${T.afg}</text>
+          <text x="78" y="150">${T.pak}</text>
+          <text x="355" y="96">${T.china}</text>
+          <text x="326" y="158" font-size="8.5">${T.nep}</text>
+          <text x="411" y="164" font-size="7.5">${T.bhu}</text>
+          <text x="410" y="216" font-size="8.5">${T.ban}</text>
+          <text x="545" y="245">${T.mya}</text>
+        </g>
+
+        <!-- Sri Lanka -->
+        <path d="M 278,430 C 288,432 296,446 293,462 C 290,472 276,473 273,462 C 270,450 272,434 278,430 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"/>
+        <text x="283" y="485" font-size="9.5" font-weight="800" text-anchor="middle" fill="#0f172a">${T.sl}</text>
+
+        <!-- Lakshadweep & Andaman-Nicobar -->
+        <g fill="#0f172a">
+          <circle cx="164" cy="390" r="2"/><circle cx="168" cy="398" r="2"/><circle cx="165" cy="408" r="2"/><circle cx="169" cy="416" r="2"/>
+        </g>
+        <text x="156" y="394" font-size="8" font-weight="700" font-style="italic" text-anchor="end">${T.kav}</text>
+        <text x="156" y="410" font-size="8.5" font-weight="800" font-style="italic" text-anchor="end">${T.lak}</text>
+
+        <g fill="#475569" stroke="#0f172a" stroke-width="0.6">
+          <ellipse cx="448" cy="356" rx="2.4" ry="6"/><ellipse cx="447" cy="370" rx="2.6" ry="7"/>
+          <ellipse cx="446" cy="384" rx="2.2" ry="5"/><circle cx="448" cy="396" r="2.2"/>
+          <ellipse cx="451" cy="416" rx="2.2" ry="4.5"/><ellipse cx="454" cy="428" rx="2.5" ry="5.5"/>
+        </g>
+        <text x="462" y="382" font-size="8" font-weight="700" text-anchor="start">${T.pb}</text>
+        <text x="462" y="396" font-size="8.5" font-weight="800" font-style="italic" text-anchor="start">${T.an}</text>
+
+        <!-- Seas -->
+        <text x="95" y="340" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">${T.arab}</text>
+        <text x="395" y="310" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">${T.bob}</text>
+        <text x="285" y="504" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle" letter-spacing="1.5">${T.indoc}</text>
+
+        <!-- Legend Box (Top Right) -->
+        <g transform="translate(425, 16)">
+          <rect x="0" y="0" width="198" height="108" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" rx="3"/>
+          <text x="99" y="18" font-size="12" font-weight="800" text-anchor="middle" fill="#0f172a">${T.title}</text>
+          <line x1="10" y1="24" x2="188" y2="24" stroke="#94a3b8" stroke-width="0.8"/>
+          <rect x="14" y="30" width="8" height="8" fill="#dc2626" stroke="#0f172a"/><text x="32" y="38" font-size="8.5" font-weight="600">${T.cap}</text>
+          <circle cx="18" cy="51" r="3" fill="#0f172a"/><text x="32" y="54" font-size="8.5" font-weight="600">${T.hq}</text>
+          <text x="12" y="69" font-size="8.5" font-style="italic" font-weight="700">UT</text><text x="32" y="69" font-size="8.5" font-weight="600">${T.ut}</text>
+          <line x1="10" y1="81" x2="27" y2="81" stroke="#0f172a" stroke-width="2.2"/><text x="32" y="84" font-size="8.5" font-weight="600">${T.intl}</text>
+          <line x1="10" y1="96" x2="27" y2="96" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,2"/><text x="32" y="99" font-size="8.5" font-weight="600">${T.state}</text>
+        </g>
+      </svg></div>`;
+    }
+
+    function svgClothingPics() {
+      return `<div class="diagram-wrap"><svg viewBox="0 0 600 160" width="580" role="img" aria-label="Changes in human clothing and cloth production">
+        <!-- Panel 1: Early Human in Animal Skin -->
+        <g transform="translate(10,10)">
+          <rect x="0" y="0" width="110" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+          <circle cx="55" cy="30" r="11" fill="#d6d3d1" stroke="#1e293b" stroke-width="1.3"/>
+          <path d="M44,26 C44,15 66,15 66,26" fill="#334155"/>
+          <path d="M38,44 L66,44 L72,96 L36,96 Z" fill="#a8a29e" stroke="#1e293b" stroke-width="1.3"/>
+          <circle cx="48" cy="60" r="3" fill="#57534e"/><circle cx="60" cy="76" r="3.5" fill="#57534e"/><circle cx="46" cy="84" r="2.5" fill="#57534e"/>
+          <line x1="46" y1="96" x2="46" y2="128" stroke="#1e293b" stroke-width="3"/><line x1="62" y1="96" x2="62" y2="128" stroke="#1e293b" stroke-width="3"/>
+          <line x1="25" y1="16" x2="25" y2="128" stroke="#78350f" stroke-width="2.5"/>
+          <polygon points="25,6 20,18 30,18" fill="#64748b"/>
+        </g>
+
+        <!-- Panel 2: Modern Suit -->
+        <g transform="translate(135,10)">
+          <rect x="0" y="0" width="100" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+          <circle cx="50" cy="28" r="10" fill="#fed7aa" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="33" y="42" width="34" height="44" rx="4" fill="#1e293b"/>
+          <polygon points="45,42 55,42 50,58" fill="#ffffff"/>
+          <line x1="50" y1="45" x2="50" y2="56" stroke="#dc2626" stroke-width="2"/>
+          <rect x="36" y="86" width="12" height="42" fill="#334155"/><rect x="52" y="86" width="12" height="42" fill="#334155"/>
+        </g>
+
+        <!-- Panel 3: Traditional Handloom -->
+        <g transform="translate(250,10)">
+          <rect x="0" y="0" width="155" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+          <!-- Wooden Frame -->
+          <rect x="18" y="22" width="118" height="96" fill="none" stroke="#78350f" stroke-width="3"/>
+          <line x1="18" y1="50" x2="136" y2="50" stroke="#92400e" stroke-width="2"/>
+          <line x1="40" y1="22" x2="40" y2="118" stroke="#92400e" stroke-width="2"/>
+          <line x1="114" y1="22" x2="114" y2="118" stroke="#92400e" stroke-width="2"/>
+          <!-- Warp threads -->
+          <g stroke="#cbd5e1" stroke-width="1">
+            <line x1="48" y1="50" x2="48" y2="110"/><line x1="56" y1="50" x2="56" y2="110"/>
+            <line x1="98" y1="50" x2="98" y2="110"/><line x1="106" y1="50" x2="106" y2="110"/>
+          </g>
+          <!-- Weaver -->
+          <circle cx="77" cy="58" r="9" fill="#fed7aa" stroke="#1e293b"/>
+          <path d="M62,72 L92,72 L96,102 L58,102 Z" fill="#0f766e" stroke="#1e293b"/>
+          <rect x="46" y="102" width="62" height="14" fill="#fef08a" stroke="#1e293b"/>
+        </g>
+
+        <!-- Panel 4: Modern Textile Factory -->
+        <g transform="translate(420,10)">
+          <rect x="0" y="0" width="170" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+          <line x1="10" y1="30" x2="160" y2="30" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="18" y="12" width="38" height="10" fill="#e2e8f0" stroke="#475569"/>
+          <rect x="114" y="12" width="38" height="10" fill="#e2e8f0" stroke="#475569"/>
+          <!-- Rows of Powerlooms -->
+          <g fill="#cbd5e1" stroke="#334155" stroke-width="1.2">
+            <polygon points="18,125 46,45 72,45 58,125"/>
+            <polygon points="98,125 98,45 124,45 152,125"/>
+          </g>
+          <rect x="24" y="88" width="32" height="24" fill="#ffffff" stroke="#64748b"/>
+          <rect x="110" y="88" width="32" height="24" fill="#ffffff" stroke="#64748b"/>
+          <line x1="85" y1="32" x2="85" y2="132" stroke="#64748b" stroke-dasharray="3,3"/>
+        </g>
+      </svg></div>`;
+    }
+
+    function svgPlacards(firstText) {
+      return `<div class="diagram-wrap"><svg viewBox="0 0 600 230" width="560" role="img" aria-label="Placards for Democracy Rally">
+        <!-- Top Left Filled Placard -->
+        <g transform="translate(20,12)">
+          <rect x="0" y="0" width="250" height="62" rx="4" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+          <rect x="120" y="62" width="10" height="38" fill="#475569"/>
+          <foreignObject x="8" y="6" width="234" height="50">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px;font-weight:700;text-align:center;line-height:1.35;display:flex;align-items:center;justify-content:center;height:100%;color:#0f172a;">${firstText}</div>
+          </foreignObject>
+        </g>
+        <!-- Top Right Blank Placard -->
+        <g transform="translate(310,12)">
+          <rect x="0" y="0" width="250" height="62" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <rect x="120" y="62" width="10" height="38" fill="#475569"/>
+        </g>
+        <!-- Bottom 3 Blank Placards -->
+        <g transform="translate(15,120)">
+          <rect x="0" y="0" width="170" height="56" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <rect x="80" y="56" width="9" height="38" fill="#475569"/>
+        </g>
+        <g transform="translate(215,120)">
+          <rect x="0" y="0" width="170" height="56" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <rect x="80" y="56" width="9" height="38" fill="#475569"/>
+        </g>
+        <g transform="translate(415,120)">
+          <rect x="0" y="0" width="170" height="56" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <rect x="80" y="56" width="9" height="38" fill="#475569"/>
+        </g>
+      </svg></div>`;
+    }
+
+    function svgCivicPics(lang) {
+      const isML = lang === 'ml';
+      // Pic A: Voting (MM) vs Dustbin (EM)
+      const picA = isML
+        ? `<svg viewBox="0 0 210 120" width="195"><rect x="2" y="2" width="206" height="116" fill="#fff" stroke="#334155"/><rect x="15" y="16" width="140" height="44" fill="#f1f5f9" stroke="#64748b"/><rect x="52" y="56" width="38" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/><line x1="62" y1="62" x2="80" y2="62" stroke="#0f172a" stroke-width="2.5"/><circle cx="122" cy="40" r="9" fill="#fed7aa" stroke="#0f172a"/><rect x="112" y="50" width="20" height="34" fill="#fff" stroke="#0f172a"/><line x1="116" y1="84" x2="116" y2="108" stroke="#0f172a" stroke-width="2"/><line x1="128" y1="84" x2="128" y2="108" stroke="#0f172a" stroke-width="2"/><path d="M112,56 L84,56" stroke="#0f172a" stroke-width="2"/><rect x="70" y="48" width="14" height="10" fill="#fef08a" stroke="#0f172a"/></svg>`
+        : `<svg viewBox="0 0 210 120" width="195"><rect x="2" y="2" width="206" height="116" fill="#fff" stroke="#334155"/><rect x="15" y="16" width="175" height="36" fill="#f1f5f9" stroke="#64748b"/><rect x="44" y="64" width="30" height="40" fill="#bbf7d0" stroke="#0f172a" stroke-width="1.5"/><circle cx="118" cy="42" r="9" fill="#fed7aa" stroke="#0f172a"/><rect x="108" y="52" width="20" height="32" fill="#e0f2fe" stroke="#0f172a"/><line x1="112" y1="84" x2="112" y2="108" stroke="#0f172a" stroke-width="2"/><line x1="124" y1="84" x2="124" y2="108" stroke="#0f172a" stroke-width="2"/><path d="M108,58 L76,60" stroke="#0f172a" stroke-width="2"/><polygon points="62,56 74,56 70,66 60,64" fill="#fde047" stroke="#0f172a"/></svg>`;
+
+      // Pic B: Queue boarding bus
+      const picB = `<svg viewBox="0 0 210 120" width="195"><rect x="2" y="2" width="206" height="116" fill="#fff" stroke="#334155"/>
+        <rect x="45" y="14" width="140" height="58" rx="6" fill="#dbeafe" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="58" y="24" width="22" height="18" fill="#fff" stroke="#334155"/><rect x="88" y="24" width="22" height="18" fill="#fff" stroke="#334155"/><rect x="118" y="24" width="22" height="18" fill="#fff" stroke="#334155"/>
+        <circle cx="72" cy="72" r="9" fill="#334155"/><circle cx="162" cy="72" r="9" fill="#334155"/>
+        <!-- People in neat queue -->
+        <g stroke="#0f172a" fill="#fed7aa"><circle cx="38" cy="68" r="6"/><circle cx="60" cy="64" r="6"/><circle cx="84" cy="60" r="6"/><circle cx="110" cy="56" r="6"/></g>
+        <g stroke="#0f172a" stroke-width="2"><line x1="38" y1="74" x2="38" y2="98"/><line x1="60" y1="70" x2="60" y2="94"/><line x1="84" y1="66" x2="84" y2="90"/><line x1="110" y1="62" x2="110" y2="86"/></g>
+      </svg>`;
+
+      // Littering from scooter
+      const picLitter = `<svg viewBox="0 0 210 120" width="195"><rect x="2" y="2" width="206" height="116" fill="#fff" stroke="#334155"/>
+        <path d="M85,68 L135,68 L145,84 L80,84 Z" fill="#fca5a5" stroke="#0f172a" stroke-width="1.4"/>
+        <circle cx="92" cy="88" r="9" fill="#334155"/><circle cx="144" cy="88" r="9" fill="#334155"/>
+        <circle cx="118" cy="40" r="7" fill="#fed7aa" stroke="#0f172a"/><circle cx="96" cy="44" r="7" fill="#fed7aa" stroke="#0f172a"/>
+        <path d="M96,52 L96,68 M118,48 L118,68" stroke="#0f172a" stroke-width="4"/>
+        <!-- Thrown trash -->
+        <path d="M86,58 L48,88" stroke="#dc2626" stroke-dasharray="3,3"/>
+        <rect x="34" y="88" width="18" height="10" rx="2" fill="#cbd5e1" stroke="#0f172a"/>
+        <circle cx="62" cy="96" r="4" fill="#94a3b8" stroke="#0f172a"/>
+      </svg>`;
+
+      // Crowding around bus
+      const picCrowd = `<svg viewBox="0 0 210 120" width="195"><rect x="2" y="2" width="206" height="116" fill="#fff" stroke="#334155"/>
+        <rect x="65" y="26" width="120" height="58" rx="6" fill="#fef3c7" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="90" cy="84" r="8" fill="#334155"/><circle cx="165" cy="84" r="8" fill="#334155"/>
+        <!-- Chaotic crowd -->
+        <g fill="#fed7aa" stroke="#0f172a"><circle cx="48" cy="60" r="6"/><circle cx="60" cy="56" r="6"/><circle cx="72" cy="62" r="6"/><circle cx="82" cy="54" r="6"/><circle cx="95" cy="60" r="6"/></g>
+        <g stroke="#0f172a" stroke-width="2"><line x1="48" y1="66" x2="48" y2="96"/><line x1="60" y1="62" x2="60" y2="94"/><line x1="72" y1="68" x2="72" y2="98"/><line x1="82" y1="60" x2="82" y2="92"/><line x1="95" y1="66" x2="95" y2="96"/></g>
+      </svg>`;
+
+      const third = isML ? { lbl: 'D.', svg: picLitter } : { lbl: 'C.', svg: picLitter };
+      const fourth = isML ? { lbl: 'C.', svg: picCrowd } : { lbl: 'D.', svg: picCrowd };
+
+      return `<div class="diagram-wrap"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:center;">
+        <div><strong>A.</strong> ${picA}</div>
+        <div><strong>B.</strong> ${picB}</div>
+        <div><strong>${third.lbl}</strong> ${third.svg}</div>
+        <div><strong>${fourth.lbl}</strong> ${fourth.svg}</div>
+      </div></div>`;
+    }
+
+    function svgWaterPics() {
+      return `<div class="diagram-wrap"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;">
+        <svg viewBox="0 0 210 165" width="200" role="img" aria-label="Overflowing tap">
+          <rect x="4" y="4" width="202" height="157" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+          <path d="M105,12 L105,28 L138,28" fill="none" stroke="#475569" stroke-width="6"/>
+          <path d="M88,28 L112,28 L112,38 L94,38 L94,45 L84,45 L84,30 Z" fill="#94a3b8" stroke="#0f172a"/>
+          <line x1="89" y1="45" x2="89" y2="75" stroke="#2563eb" stroke-width="3" stroke-dasharray="6,3"/>
+          <polygon points="62,74 118,74 110,132 70,132" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+          <path d="M62,74 Q54,95 58,125 M118,74 Q126,95 122,125" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+          <ellipse cx="90" cy="138" rx="52" ry="8" fill="#bfdbfe" stroke="#2563eb"/>
+        </svg>
+        <svg viewBox="0 0 210 165" width="200" role="img" aria-label="Polluting river">
+          <rect x="4" y="4" width="202" height="157" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+          <path d="M12,135 Q85,100 198,118 L198,158 L12,158 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+          <!-- Tree -->
+          <rect x="28" y="46" width="8" height="46" fill="#78350f"/>
+          <circle cx="32" cy="36" r="20" fill="#bbf7d0" stroke="#15803d"/>
+          <!-- Person washing/polluting -->
+          <circle cx="76" cy="56" r="7" fill="#fed7aa" stroke="#0f172a"/>
+          <path d="M66,64 L84,64 L82,92 L64,92 Z" fill="#cbd5e1" stroke="#0f172a"/>
+          <path d="M84,72 L106,98" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="98" y="96" width="24" height="14" fill="#fca5a5" stroke="#0f172a"/>
+          <circle cx="135" cy="136" r="5" fill="#94a3b8" stroke="#334155"/>
+          <rect x="155" y="128" width="14" height="8" fill="#fde047" stroke="#334155"/>
+        </svg>
+      </div></div>`;
+    }
+
+    function svgWorldMap(lang) {
+      const ml = lang === 'ml';
+      const L = ml ? {
+        arc: 'ആർട്ടിക് സമുദ്രം', atl: 'അറ്റ്ലാന്റിക് സമുദ്രം', pac: 'പസഫിക് സമുദ്രം',
+        ind: 'ഇന്ത്യൻ സമുദ്രം', sou: 'ദക്ഷിണ സമുദ്രം',
+        na: 'വടക്കേ അമേരിക്ക', sa: 'തെക്കേ അമേരിക്ക', eur: 'യൂറോപ്പ്',
+        afr: 'ആഫ്രിക്ക', asia: 'ഏഷ്യ', aus: 'ആസ്ത്രേലിയ', ant: 'അന്റാർട്ടിക്ക'
+      } : {
+        arc: 'Arctic Ocean', atl: 'Atlantic Ocean', pac: 'Pacific Ocean',
+        ind: 'Indian Ocean', sou: 'Southern Ocean',
+        na: 'North America', sa: 'South America', eur: 'Europe',
+        afr: 'Africa', asia: 'Asia', aus: 'Australia', ant: 'Antarctica'
+      };
+
+      return `<div class="diagram-wrap"><svg viewBox="0 0 640 360" width="580" role="img" aria-label="World Map of Continents and Oceans">
+        <rect x="6" y="6" width="628" height="348" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
+
+        <!-- Compass Rose -->
+        <g transform="translate(34, 34)">
+          <circle cx="0" cy="0" r="12" fill="#fff" stroke="#334155"/>
+          <polygon points="0,-13 3,-3 0,0 -3,-3" fill="#0f172a"/>
+          <polygon points="0,13 3,3 0,0 -3,3" fill="#64748b"/>
+          <text x="0" y="-15" font-size="8" font-weight="800" text-anchor="middle">N</text>
+        </g>
+
+        <!-- Greenland -->
+        <path d="M 192,26 L 230,22 L 240,48 L 210,64 Z" fill="#fef08a" stroke="#334155" stroke-width="1"/>
+
+        <!-- North America -->
+        <path d="M 48,46 L 145,42 L 185,68 L 154,118 L 136,144 L 148,166 L 138,176 L 112,148 L 92,126 L 68,84 Z"
+              fill="#fde68a" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="115" y="100" font-size="11" font-weight="800" text-anchor="middle" fill="#78350f">${L.na}</text>
+
+        <!-- South America -->
+        <path d="M 148,176 L 188,184 L 220,212 L 200,256 L 180,298 L 166,294 L 160,248 L 146,204 Z"
+              fill="#bbf7d0" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="180" y="232" font-size="10.5" font-weight="800" text-anchor="middle" fill="#14532d">${L.sa}</text>
+
+        <!-- Europe -->
+        <path d="M 278,54 L 352,44 L 368,84 L 348,112 L 300,114 L 280,96 Z"
+              fill="#fbcfe8" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="322" y="88" font-size="10.5" font-weight="800" text-anchor="middle" fill="#831843">${L.eur}</text>
+
+        <!-- Africa -->
+        <path d="M 276,120 L 340,120 L 366,158 L 350,204 L 328,256 L 306,252 L 296,200 L 266,166 Z"
+              fill="#fed7aa" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="315" y="176" font-size="11" font-weight="800" text-anchor="middle" fill="#7c2d12">${L.afr}</text>
+
+        <!-- Asia -->
+        <path d="M 352,44 L 548,48 L 575,86 L 520,128 L 486,164 L 446,160 L 424,186 L 395,152 L 366,150 L 352,114 Z"
+              fill="#e9d5ff" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="456" y="106" font-size="12" font-weight="800" text-anchor="middle" fill="#4c1d95">${L.asia}</text>
+
+        <!-- Australia -->
+        <path d="M 480,214 L 538,210 L 560,242 L 540,268 L 486,262 L 474,238 Z"
+              fill="#fecaca" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="518" y="242" font-size="10.5" font-weight="800" text-anchor="middle" fill="#7f1d1d">${L.aus}</text>
+
+        <!-- Antarctica -->
+        <path d="M 10,330 Q 180,316 320,326 T 630,324 L 630,352 L 10,352 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+        <text x="410" y="342" font-size="11" font-weight="800" text-anchor="middle" fill="#0f172a">${L.ant}</text>
+
+        <!-- Ocean Labels -->
+        <g fill="#0369a1" font-size="10.5" font-weight="800" text-anchor="middle">
+          <text x="340" y="26">${L.arc}</text>
+          <text x="234" y="156">${L.atl}</text>
+          <text x="58" y="200">${L.pac}</text>
+          <text x="578" y="182">${L.pac}</text>
+          <text x="415" y="220">${L.ind}</text>
+          <text x="305" y="308">${L.sou}</text>
+        </g>
+
+        <!-- Legend Box (Bottom Left) -->
+        <g transform="translate(14, 210)">
+          <rect x="0" y="0" width="112" height="104" fill="#ffffff" fill-opacity="0.92" stroke="#334155" rx="3"/>
+          <rect x="8" y="8" width="12" height="8" fill="#fed7aa" stroke="#334155"/><text x="25" y="15" font-size="8" font-weight="700">${L.afr}</text>
+          <rect x="8" y="21" width="12" height="8" fill="#ffffff" stroke="#334155"/><text x="25" y="28" font-size="8" font-weight="700">${L.ant}</text>
+          <rect x="8" y="34" width="12" height="8" fill="#e9d5ff" stroke="#334155"/><text x="25" y="41" font-size="8" font-weight="700">${L.asia}</text>
+          <rect x="8" y="47" width="12" height="8" fill="#fecaca" stroke="#334155"/><text x="25" y="54" font-size="8" font-weight="700">${L.aus}</text>
+          <rect x="8" y="60" width="12" height="8" fill="#fbcfe8" stroke="#334155"/><text x="25" y="67" font-size="8" font-weight="700">${L.eur}</text>
+          <rect x="8" y="73" width="12" height="8" fill="#fde68a" stroke="#334155"/><text x="25" y="80" font-size="8" font-weight="700">${L.na}</text>
+          <rect x="8" y="86" width="12" height="8" fill="#bbf7d0" stroke="#334155"/><text x="25" y="93" font-size="8" font-weight="700">${L.sa}</text>
+        </g>
+      </svg></div>`;
+    }
+
+    function svgMegalithicPics(lang) {
+      const L = lang === 'ml'
+        ? { t: 'തൊപ്പിക്കല്ല്', k: 'കുടക്കല്ല്', n: 'നാട്ടുകല്ല്' }
+        : { t: 'Thoppikkallu', k: 'Kudakkallu', n: 'Naatukallu' };
+
+      return `<div class="diagram-wrap"><svg viewBox="0 0 600 175" width="560" role="img" aria-label="Megalithic Monuments">
+        <!-- Thoppikkallu -->
+        <g transform="translate(15,10)">
+          <rect x="0" y="0" width="175" height="125" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M22,102 L154,102" stroke="#166534" stroke-width="3"/>
+          <polygon points="48,102 64,62 82,102" fill="#94a3b8" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="94,102 112,62 128,102" fill="#94a3b8" stroke="#1e293b" stroke-width="1.3"/>
+          <path d="M30,68 C30,22 146,22 146,68 Z" fill="#78716c" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="87" y="148" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">${L.t}</text>
+        </g>
+
+        <!-- Kudakkallu -->
+        <g transform="translate(212,10)">
+          <rect x="0" y="0" width="175" height="125" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M22,106 L154,106" stroke="#166534" stroke-width="3"/>
+          <polygon points="64,106 72,62 104,62 112,106" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          <path d="M26,64 C26,32 150,32 150,64 C150,70 26,70 26,64 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="87" y="148" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">${L.k}</text>
+        </g>
+
+        <!-- Naatukallu -->
+        <g transform="translate(410,10)">
+          <rect x="0" y="0" width="175" height="125" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M22,106 L154,106" stroke="#166534" stroke-width="3"/>
+          <polygon points="62,106 74,22 104,26 116,106" fill="#78716c" stroke="#1e293b" stroke-width="1.5"/>
+          <line x1="88" y1="30" x2="86" y2="96" stroke="#44403c" stroke-width="1.2"/>
+          <text x="87" y="148" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">${L.n}</text>
+        </g>
+      </svg></div>`;
+    }
+
+    function svgSubcontinentMap(lang) {
+      const ml = lang === 'ml';
+      const T = ml ? {
+        title: 'ഇന്ത്യൻ ഉപഭൂഖണ്ഡം', index: 'സൂചിക',
+        plat: 'ഉപദ്വീപീയ പീഠഭൂമി', ban: 'ബംഗ്ലാദേശ്', bhu: 'ഭൂട്ടാൻ', mal: 'മാലിദ്വീപ്',
+        nep: 'നേപ്പാൾ', pak: 'പാകിസ്ഥാൻ', sl: 'ശ്രീലങ്ക',
+        thar: 'ഥാർ മരുഭൂമി', plain: 'ഉത്തരമഹാസമതലം', ind: 'ഇന്ത്യ',
+        lak: 'ലക്ഷദ്വീപ് (ഇന്ത്യ)', an1: 'ആൻഡമാൻ നിക്കോബാർ', an2: 'ദ്വീപുകൾ (ഇന്ത്യ)',
+        indoc: 'ഇന്ത്യൻ മഹാസമുദ്രം'
+      } : {
+        title: 'INDIAN SUBCONTINENT', index: 'INDEX',
+        plat: 'Peninsular Plateau', ban: 'Bangladesh', bhu: 'Bhutan', mal: 'Maldives',
+        nep: 'Nepal', pak: 'Pakistan', sl: 'Sri Lanka',
+        thar: 'THAR DESERT', plain: 'NORTH INDIA PLAIN', ind: 'India',
+        lak: 'LAKSHADWEEP (INDIA)', an1: 'ANDAMAN AND NICOBAR', an2: 'ISLANDS (INDIA)',
+        indoc: 'INDIAN OCEAN'
+      };
+
+      return `<div class="diagram-wrap"><svg viewBox="0 0 640 475" width="580" role="img" aria-label="Outline Map of the Indian Subcontinent">
+        <defs>
+          <pattern id="sc-plat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="1.6"/></pattern>
+          <pattern id="sc-thar" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fef9c3"/><circle cx="2" cy="2" r="0.8" fill="#a16207"/><circle cx="5" cy="5" r="0.7" fill="#a16207"/></pattern>
+          <pattern id="sc-ban" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d1fae5"/><circle cx="3" cy="3" r="0.9" fill="#059669"/></pattern>
+          <pattern id="sc-nep" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e0e7ff"/><line x1="0" y1="3" x2="6" y2="3" stroke="#6366f1" stroke-width="1"/></pattern>
+          <pattern id="sc-bhu" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="5" height="5" fill="#fce7f3"/><line x1="0" y1="0" x2="0" y2="5" stroke="#be185d" stroke-width="1.2"/></pattern>
+          <pattern id="sc-pak" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#cbd5e1"/><path d="M0,6 L6,0" stroke="#475569" stroke-width="1"/></pattern>
+          <pattern id="sc-sl" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#94a3b8"/><line x1="2.5" y1="0" x2="2.5" y2="5" stroke="#1e293b" stroke-width="1.1"/></pattern>
+          <pattern id="sc-mal" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#64748b"/></pattern>
+        </defs>
+
+        <rect x="6" y="6" width="628" height="463" fill="#eff6ff" stroke="#0f172a" stroke-width="2"/>
+        <text x="295" y="30" font-size="15.5" font-weight="800" text-anchor="middle" fill="#0f172a">${T.title}</text>
+
+        <!-- Compass Rose -->
+        <g transform="translate(44, 46)">
+          <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+          <polygon points="0,-16 3.5,-3.5 0,0 -3.5,-3.5" fill="#0f172a"/><polygon points="0,16 3.5,3.5 0,0 -3.5,3.5" fill="#64748b"/>
+          <polygon points="16,0 3.5,3.5 0,0 3.5,-3.5" fill="#0f172a"/><polygon points="-16,0 -3.5,3.5 0,0 -3.5,-3.5" fill="#64748b"/>
+          <text x="0" y="-20" font-size="10" font-weight="800" text-anchor="middle">N</text><text x="0" y="28" font-size="10" font-weight="800" text-anchor="middle">S</text>
+          <text x="23" y="3.5" font-size="10" font-weight="800" text-anchor="middle">E</text><text x="-23" y="3.5" font-size="10" font-weight="800" text-anchor="middle">W</text>
+        </g>
+
+        <!-- Pakistan -->
+        <path d="M 185,66 L 170,56 L 154,76 L 138,108 L 122,128 L 92,148 L 62,156 L 48,178 L 56,200 L 114,202 L 128,196 L 146,186 L 148,158 L 172,134 L 188,114 L 196,94 Z"
+              fill="url(#sc-pak)" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+        <text x="122" y="156" font-size="11.5" font-weight="800" text-anchor="middle" fill="#0f172a" paint-order="stroke" stroke="#ffffff" stroke-width="3">${T.pak}</text>
+
+        <!-- India -->
+        <path d="M 185,66 L 202,42 L 235,60 L 252,78 L 241,102 L 258,126 L 280,145 L 314,158 L 348,168
+                 L 347,150 L 357,150 L 357,168 L 392,166 L 408,146 L 438,134 L 453,150 L 440,168
+                 L 426,190 L 412,222 L 402,222 L 398,200 L 390,198 L 386,186 L 368,186 L 365,174 L 355,174 L 352,198 L 358,218
+                 L 344,226 L 328,236 L 308,255 L 282,276 L 266,294 L 261,330 L 258,355 L 250,376 L 230,389
+                 L 216,368 L 202,336 L 190,302 L 177,258 L 177,232 L 168,244 L 152,240 L 144,224 L 158,216 L 142,216 L 126,206 L 128,196
+                 L 146,186 L 148,158 L 172,134 L 188,114 L 196,94 Z"
+              fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+
+        <path d="M 192,124 Q 245,148 338,175 L 348,196 Q 260,185 186,158 Z" fill="#ecfdf5" opacity="0.9"/>
+        <path d="M 148,158 L 172,136 L 188,154 L 176,192 L 146,186 Z" fill="url(#sc-thar)" stroke="#ca8a04" stroke-width="0.7" stroke-dasharray="2,2"/>
+        <text x="163" y="176" font-size="8" font-weight="800" text-anchor="middle" fill="#78350f" transform="rotate(-38 163 176)">${T.thar}</text>
+
+        <path d="M 185,222 L 245,212 L 308,228 L 274,274 L 250,342 L 230,376 L 210,336 L 186,265 Z" fill="url(#sc-plat)" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Nepal, Bhutan, Bangladesh -->
+        <path d="M 258,126 L 285,132 L 320,146 L 347,150 L 348,168 L 314,158 L 280,145 Z" fill="url(#sc-nep)" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="302" y="151" font-size="10.5" font-weight="800" text-anchor="middle" fill="#1e1b4b" paint-order="stroke" stroke="#ffffff" stroke-width="2.5">${T.nep}</text>
+
+        <path d="M 357,153 L 375,150 L 392,153 L 392,166 L 357,168 Z" fill="url(#sc-bhu)" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="375" y="162" font-size="9" font-weight="800" text-anchor="middle" fill="#831843" paint-order="stroke" stroke="#ffffff" stroke-width="2.2">${T.bhu}</text>
+
+        <path d="M 352,198 L 355,174 L 365,174 L 368,186 L 386,186 L 390,198 L 398,200 L 396,224 L 386,220 L 374,218 L 358,218 Z" fill="url(#sc-ban)" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="374" y="206" font-size="9" font-weight="800" text-anchor="middle" fill="#064e3b" paint-order="stroke" stroke="#ffffff" stroke-width="2.5">${T.ban}</text>
+
+        <text x="268" y="176" font-size="8.5" font-weight="700" text-anchor="middle" fill="#065f46" transform="rotate(14 268 176)">${T.plain}</text>
+        <text x="236" y="205" font-size="13.5" font-weight="800" text-anchor="middle" fill="#1e3a8a">${T.ind}</text>
+        <text x="235" y="272" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0f172a" paint-order="stroke" stroke="#ffffff" stroke-width="3">${T.plat}</text>
+
+        <!-- Sri Lanka -->
+        <path d="M 268,382 C 278,383 287,396 284,412 C 281,422 268,424 264,414 C 260,403 262,385 268,382 Z" fill="url(#sc-sl)" stroke="#0f172a" stroke-width="1.2"/>
+        <text x="274" y="436" font-size="10" font-weight="800" text-anchor="middle" fill="#0f172a">${T.sl}</text>
+
+        <!-- Lakshadweep & Maldives -->
+        <g fill="#0f172a"><circle cx="171" cy="346" r="1.8"/><circle cx="176" cy="352" r="2"/><circle cx="169" cy="358" r="1.7"/><circle cx="175" cy="364" r="1.9"/><circle cx="172" cy="371" r="1.6"/></g>
+        <text x="160" y="357" font-size="8.5" font-weight="800" text-anchor="end" fill="#0f172a">${T.lak}</text>
+
+        <g fill="#475569" stroke="#0f172a" stroke-width="0.6"><ellipse cx="176" cy="401" rx="2.2" ry="3.2"/><ellipse cx="179" cy="411" rx="2" ry="3"/><ellipse cx="177" cy="421" rx="2.2" ry="3.5"/><ellipse cx="180" cy="432" rx="1.8" ry="2.8"/><ellipse cx="178" cy="442" rx="2" ry="2.5"/></g>
+        <text x="166" y="424" font-size="9.5" font-weight="800" text-anchor="end" fill="#0f172a">${T.mal}</text>
+
+        <!-- Andaman & Nicobar -->
+        <g fill="#475569" stroke="#0f172a" stroke-width="0.7"><ellipse cx="403" cy="322" rx="2.5" ry="6"/><ellipse cx="402" cy="336" rx="2.6" ry="6.5"/><ellipse cx="401" cy="349" rx="2.2" ry="4.5"/><circle cx="402" cy="361" r="2.2"/><ellipse cx="404" cy="378" rx="2" ry="4"/><ellipse cx="407" cy="390" rx="2.2" ry="4.5"/><ellipse cx="410" cy="402" rx="2.4" ry="5"/></g>
+        <text x="418" y="348" font-size="8.5" font-weight="800" text-anchor="start" fill="#0f172a">${T.an1}</text>
+        <text x="418" y="359" font-size="8.5" font-weight="800" text-anchor="start" fill="#0f172a">${T.an2}</text>
+
+        <text x="310" y="456" font-size="11.5" font-weight="800" text-anchor="middle" fill="#0369a1">${T.indoc}</text>
+
+        <!-- INDEX BOX -->
+        <g transform="translate(470, 20)">
+          <rect x="0" y="0" width="152" height="154" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" rx="2"/>
+          <text x="76" y="18" font-size="11" font-weight="800" text-anchor="middle">${T.index}</text>
+          <line x1="8" y1="23" x2="144" y2="23" stroke="#94a3b8" stroke-width="0.8"/>
+          <rect x="10" y="30" width="20" height="11" fill="url(#sc-plat)" stroke="#334155"/><text x="35" y="39" font-size="8.5" font-weight="600">${T.plat}</text>
+          <rect x="10" y="47" width="20" height="11" fill="url(#sc-ban)" stroke="#334155"/><text x="35" y="56" font-size="8.5" font-weight="600">${T.ban}</text>
+          <rect x="10" y="64" width="20" height="11" fill="url(#sc-bhu)" stroke="#334155"/><text x="35" y="73" font-size="8.5" font-weight="600">${T.bhu}</text>
+          <rect x="10" y="81" width="20" height="11" fill="url(#sc-mal)" stroke="#334155"/><text x="35" y="90" font-size="8.5" font-weight="600">${T.mal}</text>
+          <rect x="10" y="98" width="20" height="11" fill="url(#sc-nep)" stroke="#334155"/><text x="35" y="107" font-size="8.5" font-weight="600">${T.nep}</text>
+          <rect x="10" y="115" width="20" height="11" fill="url(#sc-pak)" stroke="#334155"/><text x="35" y="124" font-size="8.5" font-weight="600">${T.pak}</text>
+          <rect x="10" y="132" width="20" height="11" fill="url(#sc-sl)" stroke="#334155"/><text x="35" y="141" font-size="8.5" font-weight="600">${T.sl}</text>
+        </g>
+
+        <text x="572" y="458" font-size="9" font-weight="700" text-anchor="middle" fill="#334155">MAP NOT TO SCALE</text>
+      </svg></div>`;
+    }
+
+    function svgRainShadow(lang) {
+      const L = lang === 'ml'
+        ? { wind: 'കാറ്റ് വീശുന്ന വശം', cloud: 'ഈർപ്പം തണുത്ത് മേഘമായി മാറുന്നു', shadow: 'മഴനിഴൽ പ്രദേശം' }
+        : { wind: 'Windward side', cloud: 'Moisture condenses into clouds', shadow: 'RAIN SHADOW REGION' };
+
+      return `<div class="diagram-wrap"><svg viewBox="0 0 600 280" width="560" role="img" aria-label="Rain Shadow Region Diagram">
+        <defs>
+          <linearGradient id="rs-sky" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient>
+          <linearGradient id="rs-wet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#15803d"/><stop offset="100%" stop-color="#3f6212"/></linearGradient>
+          <linearGradient id="rs-dry" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#78716c"/><stop offset="100%" stop-color="#d6d3d1"/></linearGradient>
+          <linearGradient id="rs-cld" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
+          <marker id="rs-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+        </defs>
+        <rect x="4" y="4" width="592" height="272" rx="8" fill="url(#rs-sky)" stroke="#334155" stroke-width="1.5"/>
+        <rect x="330" y="5" width="265" height="270" rx="6" fill="#78350f" opacity="0.14"/>
+        <path d="M 5,250 Q 45,244 85,250 L 85,275 L 5,275 Z" fill="#0284c7" opacity="0.85"/>
+        <path d="M 480,255 L 595,255 L 595,275 L 480,275 Z" fill="#d97706" opacity="0.35"/>
+        <polygon points="75,260 285,78 295,260" fill="url(#rs-wet)" stroke="#1e293b" stroke-width="1.5"/>
+        <polygon points="285,78 495,260 295,260" fill="url(#rs-dry)" stroke="#1e293b" stroke-width="1.5"/>
+        <g fill="url(#rs-cld)" stroke="#64748b" stroke-width="1.2">
+          <circle cx="135" cy="72" r="24"/><circle cx="165" cy="60" r="28"/><circle cx="202" cy="58" r="30"/><circle cx="240" cy="64" r="26"/><circle cx="268" cy="72" r="20"/>
+          <rect x="122" y="64" width="155" height="24" rx="12" stroke="none"/>
+        </g>
+        <text x="198" y="68" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0f172a">${L.cloud}</text>
+        <g stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,5" stroke-linecap="round">
+          <line x1="130" y1="92" x2="110" y2="215"/><line x1="150" y1="92" x2="132" y2="205"/><line x1="170" y1="92" x2="154" y2="188"/>
+          <line x1="190" y1="92" x2="176" y2="170"/><line x1="210" y1="92" x2="198" y2="152"/><line x1="230" y1="92" x2="220" y2="134"/>
+        </g>
+        <path d="M 22,226 Q 90,210 158,118" fill="none" stroke="#0f172a" stroke-width="3.5" marker-end="url(#rs-arr)"/>
+        <rect x="18" y="135" width="114" height="22" rx="4" fill="#fff" opacity="0.88"/>
+        <text x="75" y="150" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0f172a">${L.wind}</text>
+        <path d="M 298,74 Q 385,112 520,224" fill="none" stroke="#0f172a" stroke-width="3.5" marker-end="url(#rs-arr)"/>
+        <rect x="370" y="28" width="182" height="28" rx="6" fill="#fff" fill-opacity="0.85" stroke="#991b1b"/>
+        <text x="461" y="47" font-size="11.5" font-weight="800" text-anchor="middle" fill="#991b1b">${L.shadow}</text>
+      </svg></div>`;
+    }
+
+    function svgGreenRevWeb(lang) {
+      const L = lang === 'ml'
+        ? {
+            c: 'ഹരിതവിപ്ലവം',
+            tl1: 'ഭക്ഷ്യധാന്യങ്ങളുടെ', tl2: 'ഉൽപാദനം',
+            tc1: 'കീടനാശിനികളുടെ', tc2: 'ഉപയോഗം',
+            tr: 'ജല ഉപയോഗം',
+            ml1: 'രാസവളങ്ങളുടെ', ml2: 'ഉപയോഗം',
+            mr1: 'ഭക്ഷ്യസ്വയം', mr2: 'പര്യാപ്തത',
+            bc1: 'ഭക്ഷ്യധാന്യങ്ങളുടെ', bc2: 'ഇറക്കുമതി'
+          }
+        : {
+            c: 'Green Revolution',
+            tl1: 'Production of', tl2: 'food grains',
+            tc1: 'Use of', tc2: 'Pesticides',
+            tr: 'Use of water',
+            ml1: 'Use of', ml2: 'fertilizers',
+            mr1: 'Self sufficiency', mr2: 'in food',
+            bc1: 'Import of food', bc2: 'grains'
+          };
+
+      return `<div class="diagram-wrap"><svg viewBox="0 0 620 290" width="580" role="img" aria-label="Green Revolution Word Web">
+        <defs><marker id="gr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs>
+        <line x1="252" y1="125" x2="178" y2="79" stroke="#0f172a" stroke-width="1.6" marker-end="url(#gr-arr)"/>
+        <line x1="310" y1="118" x2="310" y2="82" stroke="#0f172a" stroke-width="1.6" marker-end="url(#gr-arr)"/>
+        <line x1="368" y1="125" x2="438" y2="79" stroke="#0f172a" stroke-width="1.6" marker-end="url(#gr-arr)"/>
+        <line x1="224" y1="145" x2="182" y2="156" stroke="#0f172a" stroke-width="1.6" marker-end="url(#gr-arr)"/>
+        <line x1="396" y1="145" x2="438" y2="156" stroke="#0f172a" stroke-width="1.6" marker-end="url(#gr-arr)"/>
+        <line x1="310" y1="172" x2="310" y2="208" stroke="#0f172a" stroke-width="1.6" marker-end="url(#gr-arr)"/>
+
+        <ellipse cx="310" cy="145" rx="88" ry="26" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+        <text x="310" y="150" font-size="13" font-weight="800" text-anchor="middle" fill="#14532d">${L.c}</text>
+
+        <ellipse cx="140" cy="50" rx="84" ry="30" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+        <text x="140" y="46" font-size="11.5" font-weight="600" text-anchor="middle">${L.tl1}</text>
+        <text x="140" y="63" font-size="11.5" font-weight="600" text-anchor="middle">${L.tl2}</text>
+
+        <ellipse cx="310" cy="48" rx="76" ry="30" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+        <text x="310" y="45" font-size="11.5" font-weight="600" text-anchor="middle">${L.tc1}</text>
+        <text x="310" y="62" font-size="11.5" font-weight="600" text-anchor="middle">${L.tc2}</text>
+
+        <ellipse cx="478" cy="50" rx="76" ry="30" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+        <text x="478" y="54" font-size="11.5" font-weight="600" text-anchor="middle">${L.tr}</text>
+
+        <ellipse cx="104" cy="164" rx="78" ry="30" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+        <text x="104" y="160" font-size="11.5" font-weight="600" text-anchor="middle">${L.ml1}</text>
+        <text x="104" y="177" font-size="11.5" font-weight="600" text-anchor="middle">${L.ml2}</text>
+
+        <ellipse cx="516" cy="164" rx="80" ry="30" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+        <text x="516" y="160" font-size="11.5" font-weight="600" text-anchor="middle">${L.mr1}</text>
+        <text x="516" y="177" font-size="11.5" font-weight="600" text-anchor="middle">${L.mr2}</text>
+
+        <ellipse cx="310" cy="242" rx="86" ry="30" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+        <text x="310" y="238" font-size="11.5" font-weight="600" text-anchor="middle">${L.bc1}</text>
+        <text x="310" y="255" font-size="11.5" font-weight="600" text-anchor="middle">${L.bc2}</text>
+      </svg></div>`;
+    }
+
+    /* =====================================================================
+       2. HELPER BUILDERS FOR CARDS, TABLES, OPTIONS & ANSWERS
+       ===================================================================== */
+    const coverSlide = (p) => `
+      <span class="slide-badge">${p.badge}</span>
+      <div class="paper-header">
+        <div class="paper-meta-top"><span class="code-box">A</span><span class="code-box">${p.code}</span></div>
+        <div class="header-brand">${svgEmblem()}<div><h1>${p.board}</h1><h2>${p.exam}</h2></div></div>
+        <h3>${p.subject}</h3>
+        <div class="paper-info-bar"><span>${p.cls}</span><span>${p.paperCodeLabel}</span><span>${p.time}</span></div>
+      </div>
+      <div class="instructions-box">
+        <h4>${p.instrTitle}</h4>
+        <ul>${p.instr.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>`;
+
+    const subQ = (text, extraHtml, ansHtml, btnLbl = 'Show Answer') => `
+      <div class="sub-q-card">
+        <div class="sub-q-text">${text}</div>
+        ${extraHtml || ''}
+        <button class="ans-toggle-btn" onclick="toggleAnswer(this)">${btnLbl}</button>
+        <div class="answer-box"><strong class="ans-label">Answer Key / ഉത്തരസൂചിക</strong>${ansHtml}</div>
+      </div>`;
+
+    const opts = (arr) => `<div class="options-grid">${arr.map(o => `<div>${o}</div>`).join('')}</div>`;
+
+    /* =====================================================================
+       3. COMPLETE PAPER DATA FOR ALL 6 QUESTION PAPERS (IN EXACT ORDER)
+       ===================================================================== */
+    const PAPERS = [
+      /* ---------------- CLASS 5 ENGLISH MEDIUM (A - E 505) ---------------- */
+      {
+        id: 'c5-em',
+        tabLabel: 'Class 5 (EM)',
+        headerTitle: 'Class 5 Social Science — English Medium (A – E 505)',
+        slides: [
+          {
+            title: 'Cover & Instructions',
+            short: 'Cover',
+            html: coverSlide({
+              badge: 'Class 5 • English Medium', code: 'E 505',
+              board: 'SAMAGRA SHIKSHA KERALA', exam: 'SUMMATIVE ASSESSMENT – II 2025-2026',
+              subject: 'SOCIAL SCIENCE', cls: 'Class 5', paperCodeLabel: 'A – E 505', time: 'Time: 2 Hrs 15 minutes',
+              instrTitle: 'Instructions',
+              instr: [
+                '15 minutes cool-off time is allotted for reading and understanding the questions and plan your answers.',
+                'You must answer all 6 questions and answer all the sub questions.',
+                'Questions <strong>2</strong> and <strong>5</strong> have two options (A &amp; B). You need to answer any one.'
+              ]
+            })
+          },
+          {
+            title: 'Q1 Sketch & Map Symbols',
+            short: 'Q1',
+            html: `
+              <span class="slide-badge">Question 1</span>
+              <div class="main-question">1(a) The sketch of her home and surroundings prepared by Thanima including as a part of a classroom activity is given below. Observe the sketch and answer the following questions.</div>
+              ${svgThanimaSketch('en')}
+              ${subQ('A) On which direction of the tree is the pond located?', '', '<strong>South</strong> (The pond lies directly below/south of the tree.)')}
+              ${subQ('B) What is seen at the southern part of the railway line?', '', '<strong>River</strong>')}
+              ${subQ('C) In which direction of the airport is the railway line?', '', '<strong>East</strong>')}
+              ${subQ('D) What is seen at the north direction of the house?', '', '<strong>Airport</strong>')}
+              ${subQ('(b) Which of the following is the symbol used to indicate state boundaries in the maps?', svgBoundarySymbols(), '<strong>A.</strong> (Thin dashed line `------` represents State Boundary; bold continuous line represents International Boundary.)')}
+            `
+          },
+          {
+            title: 'Q2 (A) Transport Modes',
+            short: 'Q2(A)',
+            html: `
+              <span class="slide-badge">Question 2 (A)</span>
+              <div class="main-question">2.(A) Transport &amp; Communication</div>
+              ${subQ(
+                'a) In a classroom discussion on the advantages of different modes of transport, what are the advantages of water transport and road transport that you would present? List them.',
+                `<table class="q-table"><thead><tr><th>Water Transport</th><th>Road Transport</th></tr></thead><tbody><tr><td><ul><li>..................................</li><li>..................................</li><li>..................................</li><li>..................................</li></ul></td><td><ul><li>..................................</li><li>..................................</li><li>..................................</li><li>..................................</li></ul></td></tr></tbody></table>`,
+                `<table class="q-table"><thead><tr><th>Water Transport</th><th>Road Transport</th></tr></thead><tbody><tr><td><ul><li>Cheap / low-cost mode of transport</li><li>Can carry heavy and bulky goods</li><li>Helps international trade</li><li>Fuel-efficient and less traffic congestion</li></ul></td><td><ul><li>Provides door-to-door service</li><li>Easy and convenient for short distances</li><li>Connects rural and hilly areas</li><li>Flexible routes and schedules</li></ul></td></tr></tbody></table>`
+              )}
+              ${subQ(
+                'b) Find the advantage of air transport from the following statements.',
+                opts(['A. A mode of transport that can carry more people.', 'B. Low cost mode of transport.', 'C. A fastest mode of transport.', 'D. A mode of transport that can carry more goods.']),
+                '<strong>C. A fastest mode of transport.</strong>'
+              )}
+            `
+          },
+          {
+            title: 'Q2 (B) Traffic Congestion',
+            short: 'Q2(B)',
+            html: `
+              <span class="slide-badge">Question 2 (B)</span><span class="slide-badge or-badge">OR Option</span>
+              <div class="main-question">2.(B) Observe the news headlines and answer the questions.</div>
+              <div class="headlines-row">
+                <div class="headline-card">Air pollution<br/>Traffic control in Delhi</div>
+                <div class="headline-card">Motor Accident<br/>Many injured</div>
+              </div>
+              ${subQ(
+                '(a) Have you observed the headlines about the effects of traffic congestion? What other effects can be caused by traffic congestion? List them.',
+                '',
+                `<ul><li>Wastage of time and delay in reaching destinations</li><li>Excessive fuel consumption</li><li>Sound (noise) pollution and mental stress</li><li>Respiratory illnesses due to exhaust smoke</li></ul>`
+              )}
+              ${subQ(
+                'b) Write any two suggestions to avoid the effects of traffic congestion.',
+                '',
+                `<ul><li>Promote and use public transport systems (buses, metro rail, trains)</li><li>Follow traffic rules strictly / adopt carpooling and bicycle lanes</li><li>Widen roads and construct flyovers/bypass roads in busy junctions</li></ul>`
+              )}
+            `
+          },
+          {
+            title: 'Q3 India Map & UT',
+            short: 'Q3',
+            html: `
+              <span class="slide-badge">Question 3</span>
+              <div class="main-question">3. a) Study the map and prepare the identity card of any state based on the given indicators.</div>
+              ${svgIndiaMap('en')}
+              ${subQ(
+                'Indicators:',
+                `<div class="word-box" style="text-align:left;"><ul><li>Name of the state :</li><li>Its capital :</li><li>Neighbouring states :</li><li>Neighbouring country :</li></ul></div>`,
+                `<strong>Sample Identity Card (Kerala):</strong><ul><li><strong>Name of the state:</strong> Kerala</li><li><strong>Its capital:</strong> Thiruvananthapuram</li><li><strong>Neighbouring states:</strong> Karnataka, Tamil Nadu</li><li><strong>Neighbouring country:</strong> Nil (Surrounded by Arabian Sea on the west; or e.g. <em>Tamil Nadu / Rajasthan / West Bengal</em> if choosing a state with a land border like Rajasthan → Pakistan)</li></ul>
+                <strong>Sample 2 (Rajasthan):</strong><ul><li><strong>Name of the state:</strong> Rajasthan</li><li><strong>Its capital:</strong> Jaipur</li><li><strong>Neighbouring states:</strong> Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat</li><li><strong>Neighbouring country:</strong> Pakistan</li></ul>`
+              )}
+              ${subQ(
+                'b) The Union Territory located in the southern tip of India.',
+                opts(['A. Puducherry', 'B. Mahe', 'C. Lakshadweep', 'D. Andaman – Nicobar Islands']),
+                '<strong>D. Andaman – Nicobar Islands</strong> (Indira Point in Great Nicobar is the southernmost tip of India.)'
+              )}
+            `
+          },
+          {
+            title: 'Q4 Clothing Evolution',
+            short: 'Q4',
+            html: `
+              <span class="slide-badge">Question 4</span>
+              <div class="main-question">4. Observe the pictures.</div>
+              ${svgClothingPics()}
+              ${subQ(
+                'a) Prepare the necessary information for presenting the seminar on topic of "Changes in human clothing and cloth production from ancient to modern times."',
+                '',
+                `<ul>
+                  <li><strong>Ancient Times:</strong> Early humans used tree barks, leaves, and animal skins to protect themselves from cold, heat, and rain.</li>
+                  <li><strong>Discovery of Fibres &amp; Handloom:</strong> Later, humans learned to twist natural fibres like cotton, wool, and silk into yarn and weave clothes using handlooms (spinning wheel/takli).</li>
+                  <li><strong>Industrial Revolution &amp; Powerlooms:</strong> With the invention of machines and powerlooms, cloth production shifted from homes to large textile factories, allowing mass production.</li>
+                  <li><strong>Modern Times:</strong> Today, both natural and synthetic fibres (nylon, polyester) are woven in automated mills, producing diverse modern garments for different seasons and occasions.</li>
+                </ul>`
+              )}
+            `
+          },
+          {
+            title: 'Q5 (A) Democracy',
+            short: 'Q5(A)',
+            html: `
+              <span class="slide-badge">Question 5 (A)</span>
+              <div class="main-question">5.(A) "Democracy is not only system of government, but also a way of life."</div>
+              ${subQ(
+                'a) Find and write down the statements that follow democratic system from the following.',
+                `<ul class="statement-list" style="list-style:disc;">
+                  <li>My opinion is considered when making decisions at home.</li>
+                  <li>I observe rules while I play games.</li>
+                  <li>I consider the comfort of myself and my family while travelling in public transport.</li>
+                  <li>Teachers decided the study tours.</li>
+                  <li>Public transport is be kept clean.</li>
+                  <li>My preferences are not considered when cooking food at home.</li>
+                  <li>I follow traffic rules.</li>
+                </ul>`,
+                `<ul>
+                  <li>My opinion is considered when making decisions at home.</li>
+                  <li>I observe rules while I play games.</li>
+                  <li>Public transport is to be kept clean.</li>
+                  <li>I follow traffic rules.</li>
+                </ul>`
+              )}
+              ${subQ(
+                'b) Which country has a democratic system of government?',
+                opts(['A) Australia', 'B) Oman', 'C) Saudi Arabia', 'D) Brunei']),
+                '<strong>A) Australia</strong>'
+              )}
+            `
+          },
+          {
+            title: 'Q5 (B) Democracy Rally',
+            short: 'Q5(B)',
+            html: `
+              <span class="slide-badge">Question 5 (B)</span><span class="slide-badge or-badge">OR Option</span>
+              <div class="main-question">5.(B) Features and Practices of Democracy</div>
+              ${subQ(
+                'a) Prepare placards to be used in a rally organised by the Social Science Club to create awareness among the public on the features of democracy.',
+                svgPlacards('The opposition helps the government improve through criticism.'),
+                `<strong>Sample Placard Slogans:</strong><ul>
+                  <li><em>"Rule of Law — Equal Justice for All!"</em></li>
+                  <li><em>"Every Citizen Has Equal Voting Rights!"</em></li>
+                  <li><em>"Freedom of Expression Strengthens Democracy!"</em></li>
+                  <li><em>"Protection of Rights &amp; Respect for All Opinions!"</em></li>
+                </ul>`
+              )}
+              ${subQ(
+                'b) Which of the given pictures is related to the practices of democracy?',
+                svgCivicPics('en'),
+                '<strong>A &amp; B</strong> (Putting waste in the dustbin and standing in a queue while boarding public transport reflect civic sense and democratic practices in daily life; <strong>B</strong> specifically shows orderly queue discipline, and <strong>A</strong> shows public cleanliness.)'
+              )}
+            `
+          },
+          {
+            title: 'Q6 Water Conservation',
+            short: 'Q6',
+            html: `
+              <span class="slide-badge">Question 6</span>
+              <div class="main-question">6. Observe the pictures.</div>
+              ${svgWaterPics()}
+              ${subQ(
+                'a) How will you respond when you notice such situations?',
+                '',
+                `<ul><li>Immediately turn off the overflowing tap and avoid wasting clean water.</li><li>Create awareness among people not to wash clothes or dump waste directly into rivers and streams, as it pollutes drinking water sources.</li></ul>`
+              )}
+              ${subQ(
+                'b) Prepare a warning board to ensure water conservation in the school and its surroundings. (At least two water conservation methods should be mentioned on the warning board.)',
+                '',
+                `<div style="border:2px solid #0f766e;padding:10px;border-radius:8px;background:#fff;">
+                  <strong>SAVE WATER — SAVE LIFE!</strong><br/>
+                  • Close taps tightly after use and report leaking pipes immediately.<br/>
+                  • Harvest rainwater through rooftop rainwater harvesting pits.<br/>
+                  • Do not pollute ponds, wells, or streams with soap and plastic waste.
+                </div>`
+              )}
+              ${subQ(
+                'c) Which of the following rivers flow eastwards from Kerala?',
+                opts(['A. Pampa, Kabani, Bhavani', 'B. Kabani, Bhavani, Pambar', 'C. Bhavani, Pamba, Periyar', 'D. Pambar, Periyar, Chaliyar']),
+                '<strong>B. Kabani, Bhavani, Pambar</strong> (These 3 rivers of Kerala flow eastwards into Karnataka/Tamil Nadu.)'
+              )}
+            `
+          }
+        ]
+      },
+
+      /* ---------------- CLASS 5 MALAYALAM MEDIUM (A - 505) ---------------- */
+      {
+        id: 'c5-mm',
+        tabLabel: 'Class 5 (MM)',
+        headerTitle: 'ക്ലാസ് 5 സാമൂഹ്യശാസ്ത്രം — മലയാളം മീഡിയം (A – 505)',
+        slides: [
+          {
+            title: 'Cover & Instructions',
+            short: 'മുഖചിത്രം',
+            html: coverSlide({
+              badge: 'ക്ലാസ് 5 • മലയാളം മീഡിയം', code: '505',
+              board: 'സമഗ്ര ശിക്ഷാ കേരളം', exam: 'ആത്യന്തിക വിലയിരുത്തൽ II 2025-2026',
+              subject: 'സാമൂഹ്യശാസ്ത്രം', cls: 'ക്ലാസ്: 5', paperCodeLabel: 'A – 505', time: 'സമയം: 2 മണിക്കൂർ 15 മിനിറ്റ്',
+              instrTitle: 'നിർദേശങ്ങൾ',
+              instr: [
+                'ആകെ സമയത്തിന്റെ ആദ്യത്തെ 15 മിനിറ്റ് സമാശ്വാസ സമയമാണ്. ഈ സമയം ചോദ്യങ്ങൾ വായിച്ചുമനസ്സിലാക്കാനും ഉത്തരങ്ങൾ ആസൂത്രണം ചെയ്യാനും ഉപയോഗിക്കുക.',
+                '6 ചോദ്യങ്ങൾക്ക് ഉത്തരം എഴുതണം. ചോദ്യങ്ങളിലെ ഉപചോദ്യങ്ങൾക്കെല്ലാം ഉത്തരം എഴുതണം.',
+                '<strong>2, 5</strong> ചോദ്യങ്ങൾക്ക് ചോയ്സ് ഉണ്ട്. ചോയ്സുള്ള ചോദ്യങ്ങളിൽ A, B എന്നീ പിരിവുകളിൽ ഒന്നിന് മാത്രം ഉത്തരം എഴുതിയാൽ മതി.'
+              ]
+            })
+          },
+          {
+            title: 'Q1 സ്കെച്ച് & ഭൂപട ചിഹ്നങ്ങൾ',
+            short: 'ചോദ്യം 1',
+            html: `
+              <span class="slide-badge">ചോദ്യം 1</span>
+              <div class="main-question">1(a) ക്ലാസ്റൂം പ്രവർത്തനത്തിന്റെ ഭാഗമായി തനിമ തന്റെ വീടും പരിസരവും ഉൾപ്പെടുത്തി തയ്യാറാക്കിയ സ്കെച്ചാണ് നൽകിയിരിക്കുന്നത്. സ്കെച്ച് നിരീക്ഷിച്ച് നൽകിയിരിക്കുന്ന ചോദ്യങ്ങൾക്ക് ഉത്തരം കണ്ടെത്തുക.</div>
+              ${svgThanimaSketch('ml')}
+              ${subQ('A) മരത്തിന്റെ ഏതു ദിശയിലാണ് കുളം കാണുന്നത്?', '', '<strong>തെക്ക്</strong> (മരത്തിന് നേരെ താഴെ / തെക്കുഭാഗത്താണ് കുളം.)', 'ഉത്തരം കാണുക')}
+              ${subQ('B) റെയിൽവെ ലൈനിന്റെ തെക്കുഭാഗത്ത് കാണുന്നത് എന്താണ്?', '', '<strong>നദി</strong>', 'ഉത്തരം കാണുക')}
+              ${subQ('C) വിമാനത്താവളത്തിന്റെ ഏതു ദിശയിലാണ് റെയിൽവെ ലൈൻ?', '', '<strong>കിഴക്ക്</strong>', 'ഉത്തരം കാണുക')}
+              ${subQ('D) വീടിന് വടക്കുഭാഗത്ത് കാണുന്നത് എന്താണ്?', '', '<strong>വിമാനത്താവളം</strong>', 'ഉത്തരം കാണുക')}
+              ${subQ('(b) ഭൂപടങ്ങളിൽ സംസ്ഥാന അതിർത്തിയെ സൂചിപ്പിക്കുന്നതിന് ഉപയോഗിക്കുന്ന ചിഹ്നം നൽകിയിരിക്കുന്നതിൽ ഏതാണ്?', svgBoundarySymbols(), '<strong>A.</strong> (മുറിഞ്ഞ വര `------` സംസ്ഥാന അതിർത്തിയെയും കട്ടിയുള്ള നേർവര അന്താരാഷ്ട്ര അതിർത്തിയെയും സൂചിപ്പിക്കുന്നു.)', 'ഉത്തരം കാണുക')}
+            `
+          },
+          {
+            title: 'Q2 (A) ഗതാഗത മാർഗങ്ങൾ',
+            short: 'ചോദ്യം 2(A)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 2 (A)</span>
+              <div class="main-question">2.(A) ഗതാഗത മാർഗങ്ങളുടെ മികവുകൾ</div>
+              ${subQ(
+                'a) വിവിധ ഗതാഗത മാർഗങ്ങളുടെ മികവുകളെക്കുറിച്ച് നടക്കുന്ന ക്ലാസ്തല ചർച്ചയിൽ ‘ജലഗതാഗതത്തിന്റെയും കരഗതാഗതത്തിന്റെയും എന്തെല്ലാം മികവുകൾ നിങ്ങൾ അവതരിപ്പിക്കും’. പട്ടികപ്പെടുത്തുക.',
+                `<table class="q-table"><thead><tr><th>ജലഗതാഗതം</th><th>കരഗതാഗതം</th></tr></thead><tbody><tr><td><ul><li>..................................</li><li>..................................</li><li>..................................</li><li>..................................</li></ul></td><td><ul><li>..................................</li><li>..................................</li><li>..................................</li><li>..................................</li></ul></td></tr></tbody></table>`,
+                `<table class="q-table"><thead><tr><th>ജലഗതാഗതം</th><th>കരഗതാഗതം</th></tr></thead><tbody><tr><td><ul><li>ചെലവ് കുറഞ്ഞ ഗതാഗത മാർഗം</li><li>ഭാരമേറിയ ചരക്കുകൾ വഹിക്കാൻ കഴിയും</li><li>അന്താരാഷ്ട്ര വ്യാപാരത്തിന് സഹായിക്കുന്നു</li><li>ഗതാഗതക്കുരുക്കില്ല / ഇന്ധനക്ഷമത കൂടുതൽ</li></ul></td><td><ul><li>വീടുകളുടെ പടിക്കൽ വരെ എത്തുന്നു</li><li>ഹ്രസ്വദൂര യാത്രയ്ക്ക് ഏറ്റവും സൗകര്യപ്രദം</li><li>ഗ്രാമങ്ങളെയും മലയോരങ്ങളെയും ബന്ധിപ്പിക്കുന്നു</li><li>സമയവും റൂട്ടും ആവശ്യാനുസരണം ക്രമീകരിക്കാം</li></ul></td></tr></tbody></table>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) തന്നിരിക്കുന്നവയിൽ വ്യോമഗതാഗതത്തിന്റെ മേന്മകളിൽ ഉൾപ്പെടുന്ന പ്രസ്താവന കണ്ടെത്തുക?',
+                opts(['A. കൂടുതൽ പേർക്ക് യാത്ര ചെയ്യാൻ കഴിയുന്ന ഗതാഗത മാർഗം', 'B. ചെലവ് കുറഞ്ഞ ഗതാഗത മാർഗം', 'C. വേഗത കൂടിയ ഗതാഗത മാർഗം', 'D. കൂടുതൽ ചരക്ക് വഹിക്കാൻ ശേഷിയുള്ള ഗതാഗത മാർഗം']),
+                '<strong>C. വേഗത കൂടിയ ഗതാഗത മാർഗം</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q2 (B) വാഹനപ്പെരുപ്പം',
+            short: 'ചോദ്യം 2(B)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 2 (B)</span><span class="slide-badge or-badge">അല്ലെങ്കിൽ</span>
+              <div class="main-question">2.(B) വാർത്താതലക്കെട്ടുകൾ നിരീക്ഷിക്കുക</div>
+              <div class="headlines-row">
+                <div class="headline-card">വായുമലിനീകരണം<br/>ഡൽഹിയിൽ വാഹന നിയന്ത്രണം</div>
+                <div class="headline-card">വാഹനാപകടം<br/>നിരവധി പേർക്ക് പരിക്ക്</div>
+              </div>
+              ${subQ(
+                '(a) വാഹനപ്പെരുപ്പം സൃഷ്ടിക്കുന്ന പ്രത്യാഘാതങ്ങളെക്കുറിച്ചുള്ള വാർത്താതലക്കെട്ടുകൾ ശ്രദ്ധിച്ചല്ലോ. ഇതുപോലെ വാഹനപ്പെരുപ്പം കാരണം മറ്റെന്തെല്ലാം പ്രത്യാഘാതങ്ങൾ ഉണ്ടാകാം. പട്ടികപ്പെടുത്തുക.',
+                '',
+                `<ul><li>സമയനഷ്ടവും യാത്രാ തടസ്സവും</li><li>ഇന്ധനത്തിന്റെ അമിത ഉപയോഗം</li><li>ശബ്ദമലിനീകരണവും മാനസിക സമ്മർദ്ദവും</li><li>പുക മൂലമുള്ള ശ്വാസകോശ രോഗങ്ങൾ</li></ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) വാഹനപ്പെരുപ്പം സൃഷ്ടിക്കുന്ന പ്രത്യാഘാതങ്ങൾ ഒഴിവാക്കുന്നതിനുള്ള ഏതെങ്കിലും രണ്ട് നിർദേശങ്ങൾ എഴുതുക.',
+                '',
+                `<ul><li>പൊതുഗതാഗത സംവിധാനങ്ങൾ (ബസ്, ട്രെയിൻ, മെട്രോ) പരമാവധി ഉപയോഗപ്പെടുത്തുക.</li><li>ഗതാഗത നിയമങ്ങൾ കർശനമായി പാലിക്കുക / കാർപൂളിംഗ് പ്രോത്സാഹിപ്പിക്കുക.</li><li>റോഡുകൾ വീതികൂട്ടുകയും ബൈപ്പാസുകളും മേൽപ്പാലങ്ങളും നിർമ്മിക്കുകയും ചെയ്യുക.</li></ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q3 ഇന്ത്യ ഭൂപടം',
+            short: 'ചോദ്യം 3',
+            html: `
+              <span class="slide-badge">ചോദ്യം 3</span>
+              <div class="main-question">3. a) ഭൂപടം നിരീക്ഷിച്ച് ഏതെങ്കിലും ഒരു സംസ്ഥാനത്തിന്റെ തിരിച്ചറിയൽ കാർഡ് നൽകിയിരിക്കുന്ന സൂചകങ്ങളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കുക?</div>
+              ${svgIndiaMap('ml')}
+              ${subQ(
+                'സൂചകങ്ങൾ:',
+                `<div class="word-box" style="text-align:left;"><ul><li>സംസ്ഥാനത്തിന്റെ പേര് :</li><li>അതിന്റെ തലസ്ഥാനം :</li><li>അയൽ സംസ്ഥാനങ്ങൾ :</li><li>അയൽരാജ്യം :</li></ul></div>`,
+                `<strong>മാതൃകാ തിരിച്ചറിയൽ കാർഡ് (കേരളം):</strong><ul><li><strong>സംസ്ഥാനത്തിന്റെ പേര്:</strong> കേരളം</li><li><strong>തലസ്ഥാനം:</strong> തിരുവനന്തപുരം</li><li><strong>അയൽ സംസ്ഥാനങ്ങൾ:</strong> കർണാടക, തമിഴ്നാട്</li><li><strong>അയൽരാജ്യം:</strong> ഇല്ല (പടിഞ്ഞാറ് അറബിക്കടൽ; കര അതിർത്തിയുള്ള സംസ്ഥാനമാണെങ്കിൽ ഉദാ: രാജസ്ഥാൻ → പാകിസ്ഥാൻ)</li></ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) ഇന്ത്യയുടെ തെക്കേ അറ്റത്തു സ്ഥിതിചെയ്യുന്ന കേന്ദ്രഭരണപ്രദേശം',
+                opts(['A. പുതുച്ചേരി', 'B. മാഹി', 'C. ലക്ഷദ്വീപ്', 'D. ആൻഡമാൻ നിക്കോബാർ ദ്വീപുകൾ']),
+                '<strong>D. ആൻഡമാൻ നിക്കോബാർ ദ്വീപുകൾ</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q4 വസ്ത്രധാരണ മാറ്റങ്ങൾ',
+            short: 'ചോദ്യം 4',
+            html: `
+              <span class="slide-badge">ചോദ്യം 4</span>
+              <div class="main-question">4. ചിത്രങ്ങൾ നിരീക്ഷിക്കൂ.</div>
+              ${svgClothingPics()}
+              ${subQ(
+                'a) “പ്രാചീനകാലം മുതൽ ആധുനികകാലം വരെ മനുഷ്യന്റെ വസ്ത്രധാരണത്തിലും വസ്ത്രനിർമാണത്തിലുമുണ്ടായ മാറ്റങ്ങൾ” എന്ന സെമിനാർ വിഷയത്തിൽ അവതരിപ്പിക്കുന്നതിനാവശ്യമായ വിവരങ്ങൾ തയ്യാറാക്കുക.',
+                '',
+                `<ul>
+                  <li><strong>പ്രാചീനകാലം:</strong> തണുപ്പിൽ നിന്നും ചൂടിൽ നിന്നും രക്ഷനേടാൻ ആദിമ മനുഷ്യർ മരവുരി, ഇലകൾ, മൃഗത്തോൽ എന്നിവയാണ് വസ്ത്രമായി ഉപയോഗിച്ചിരുന്നത്.</li>
+                  <li><strong>നെയ്ത്തും കൈത്തറിയും:</strong> പിന്നീട് പരുത്തി, കമ്പിളി, പട്ട് തുടങ്ങിയ നാരുകളിൽ നിന്ന് നൂൽ നൂൽക്കാനും കൈത്തറികളിൽ തുണി നെയ്യാനും മനുഷ്യൻ പഠിച്ചു.</li>
+                  <li><strong>വ്യവസായ വിപ്ലവം &amp; യന്ത്രത്തറികൾ:</strong> യന്ത്രങ്ങളുടെ വരവോടെ വീടുകളിൽ നിന്ന് വലിയ തുണിമില്ലുകളിലേക്ക് വസ്ത്രനിർമാണം മാറുകയും വൻതോതിൽ ഉൽപാദനം നടക്കുകയും ചെയ്തു.</li>
+                  <li><strong>ആധുനികകാലം:</strong> ഇന്ന് പ്രകൃതിദത്ത നാരുകൾക്ക് പുറമെ കൃത്രിമ നാരുകളും (നൈലോൺ, പോളിയെസ്റ്റർ) ഉപയോഗിച്ച് ആധുനിക ഫാക്ടറികളിൽ വൈവിധ്യമാർന്ന വസ്ത്രങ്ങൾ നിർമ്മിക്കുന്നു.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q5 (A) ജനാധിപത്യം',
+            short: 'ചോദ്യം 5(A)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 5 (A)</span>
+              <div class="main-question">5.(A) ജനാധിപത്യം ഒരു ഭരണക്രമം മാത്രമല്ല ജീവിതരീതി കൂടിയാണ്.</div>
+              ${subQ(
+                'a) താഴെ നൽകിയിരിക്കുന്നവയിൽ ജനാധിപത്യക്രമം പാലിക്കുന്നതുമായി ബന്ധപ്പെട്ട പ്രസ്താവനകൾ കണ്ടെത്തി എഴുതുക.',
+                `<ul class="statement-list" style="list-style:disc;">
+                  <li>വീട്ടിൽ തീരുമാനങ്ങൾ എടുക്കുമ്പോൾ എന്റെ അഭിപ്രായം പരിഗണിക്കും.</li>
+                  <li>കളിനിയമങ്ങൾ പാലിച്ചാണ് ഞാൻ കളിക്കാറുള്ളത്.</li>
+                  <li>പൊതുവാഹനങ്ങളിൽ യാത്ര ചെയ്യുമ്പോൾ എന്റെയും കുടുംബത്തിന്റെയും സൗകര്യം ഞാൻ പരിഗണിക്കും.</li>
+                  <li>സ്കൂളിൽ പഠനയാത്ര തീരുമാനിക്കുന്നത് അധ്യാപകരാണ്.</li>
+                  <li>പൊതുവാഹനം വൃത്തിയായി സൂക്ഷിക്കും.</li>
+                  <li>വീട്ടിൽ ഭക്ഷണമുണ്ടാക്കുമ്പോൾ എന്റെ ഇഷ്ടം പരിഗണിക്കാറില്ല.</li>
+                  <li>ഗതാഗത നിയമങ്ങൾ പാലിക്കും.</li>
+                </ul>`,
+                `<ul>
+                  <li>വീട്ടിൽ തീരുമാനങ്ങൾ എടുക്കുമ്പോൾ എന്റെ അഭിപ്രായം പരിഗണിക്കും.</li>
+                  <li>കളിനിയമങ്ങൾ പാലിച്ചാണ് ഞാൻ കളിക്കാറുള്ളത്.</li>
+                  <li>പൊതുവാഹനം വൃത്തിയായി സൂക്ഷിക്കും.</li>
+                  <li>ഗതാഗത നിയമങ്ങൾ പാലിക്കും.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) ജനാധിപത്യഭരണസംവിധാനം നിലനിൽക്കുന്ന രാജ്യം ഏത്?',
+                opts(['A) ഓസ്ട്രേലിയ', 'B) ഒമാൻ', 'C) സൗദി അറേബ്യ', 'D) ബ്രൂണെ']),
+                '<strong>A) ഓസ്ട്രേലിയ</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q5 (B) ജനാധിപത്യ റാലി',
+            short: 'ചോദ്യം 5(B)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 5 (B)</span><span class="slide-badge or-badge">അല്ലെങ്കിൽ</span>
+              <div class="main-question">5.(B) ജനാധിപത്യത്തിന്റെ സവിശേഷതകൾ</div>
+              ${subQ(
+                'a) ജനാധിപത്യത്തിന്റെ സവിശേഷതകൾ ജനങ്ങളെ ബോധ്യപ്പെടുത്തുന്നതിനുവേണ്ടി സാമൂഹ്യശാസ്ത്ര ക്ലബിന്റെ നേതൃത്വത്തിൽ നടക്കുന്ന റാലിയിൽ ഉപയോഗിക്കുന്നതിനാവശ്യമായ പ്ലക്കാർഡുകൾ തയ്യാറാക്കുക.',
+                svgPlacards('ഗവൺമെന്റിനെ വിമർശനത്തിലൂടെ മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതാണ് പ്രതിപക്ഷം'),
+                `<strong>മാതൃകാ പ്ലക്കാർഡ് വാക്യങ്ങൾ:</strong><ul>
+                  <li><em>"നിയമവാഴ്ച — എല്ലാവർക്കും തുല്യനീതി!"</em></li>
+                  <li><em>"പ്രായപൂർത്തിയായ എല്ലാവർക്കും തുല്യ വോട്ടവകാശം!"</em></li>
+                  <li><em>"അഭിപ്രായ സ്വാതന്ത്ര്യം ജനാധിപത്യത്തിന്റെ കരുത്ത്!"</em></li>
+                  <li><em>"പൗരാവകാശങ്ങൾ സംരക്ഷിക്കപ്പെടുന്നതാണ് ജനാധിപത്യം!"</em></li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) നൽകിയിരിക്കുന്ന ചിത്രങ്ങളിൽ ജനാധിപത്യം പാലിക്കപ്പെടുന്നതുമായി ബന്ധമുള്ള ചിത്രം ഏതാണ്?',
+                svgCivicPics('ml'),
+                '<strong>A, B</strong> (തിരഞ്ഞെടുപ്പിൽ വോട്ട് രേഖപ്പെടുത്തുന്നതും [A], ബസിൽ കയറാൻ വരിനിൽക്കുന്നതും [B] ജനാധിപത്യ മര്യാദകളെയും പൗരബോധത്തെയും സൂചിപ്പിക്കുന്നു.)',
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q6 ജലസംരക്ഷണം',
+            short: 'ചോദ്യം 6',
+            html: `
+              <span class="slide-badge">ചോദ്യം 6</span>
+              <div class="main-question">6. ചിത്രങ്ങൾ നിരീക്ഷിക്കൂ.</div>
+              ${svgWaterPics()}
+              ${subQ(
+                'a) ഇത്തരം സാഹചര്യങ്ങൾ ശ്രദ്ധയിൽപ്പെട്ടാൽ നിങ്ങൾ എങ്ങനെ പ്രതികരിക്കും. കുറിക്കുക.',
+                '',
+                `<ul><li>വെള്ളം പാഴായിപ്പോകുന്ന ടാപ്പ് ഉടൻ തന്നെ അടയ്ക്കുകയും ചോർച്ചയുണ്ടെങ്കിൽ ബന്ധപ്പെട്ടവരെ അറിയിക്കുകയും ചെയ്യും.</li><li>നദികളിലും തോടുകളിലും മാലിന്യങ്ങൾ നിക്ഷേപിക്കാതെയും വെള്ളം മലിനമാക്കാതെയും സംരക്ഷിക്കാൻ ബോധവൽക്കരണം നടത്തും.</li></ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) സ്കൂളിലും, പരിസരത്തും ജലസംരക്ഷണം ഉറപ്പുവരുത്താൻ വേണ്ട ഒരു മുന്നറിയിപ്പ് ബോർഡ് തയ്യാറാക്കുക. (മുന്നറിയിപ്പ് ബോർഡിൽ രണ്ട് ജലസംരക്ഷണ മാർഗമെങ്കിലും സൂചിപ്പിക്കണം)',
+                '',
+                `<div style="border:2px solid #0f766e;padding:10px;border-radius:8px;background:#fff;">
+                  <strong>ജലം അമൂല്യമാണ് — പാഴാക്കരുത്!</strong><br/>
+                  • ഉപയോഗശേഷം പൈപ്പുകൾ കൃത്യമായി അടയ്ക്കുക.<br/>
+                  • മഴവെള്ള സംഭരണികളും കിണർ റീചാർജിങ്ങും നിർമ്മിക്കുക.<br/>
+                  • ജലസ്രോതസ്സുകളിൽ മാലിന്യങ്ങൾ വലിച്ചെറിയരുത്.
+                </div>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'c) നൽകിയിരിക്കുന്നവയിൽ കേരളത്തിൽ നിന്ന് കിഴക്കോട്ടൊഴുകുന്ന നദികൾ ഏതെല്ലാം?',
+                opts(['A. പമ്പ, കബനി, ഭവാനി', 'B. കബനി, ഭവാനി, പാമ്പാർ', 'C. ഭവാനി, പമ്പ, പെരിയാർ', 'D. പാമ്പാർ, പെരിയാർ, ചാലിയാർ']),
+                '<strong>B. കബനി, ഭവാനി, പാമ്പാർ</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          }
+        ]
+      },
+
+      /* ---------------- CLASS 6 ENGLISH MEDIUM (A - E 605) ---------------- */
+      {
+        id: 'c6-em',
+        tabLabel: 'Class 6 (EM)',
+        headerTitle: 'Class 6 Social Science — English Medium (A – E 605)',
+        slides: [
+          {
+            title: 'Cover & Instructions',
+            short: 'Cover',
+            html: coverSlide({
+              badge: 'Class 6 • English Medium', code: 'E 605',
+              board: 'SAMAGRA SHIKSHA KERALA', exam: 'SUMMATIVE ASSESSMENT – II 2025-2026',
+              subject: 'SOCIAL SCIENCE', cls: 'Class : 6', paperCodeLabel: 'A – E 605', time: 'Time: 2 hrs 15 minutes',
+              instrTitle: 'Instructions',
+              instr: [
+                'The first 15 minutes is cool-off time. Read the questions and plan your answers during this time.',
+                'Answer 6 questions and its sub questions.',
+                'Questions <strong>3</strong> and <strong>4</strong> have two options (A &amp; B). You need to answer any one.'
+              ]
+            })
+          },
+          {
+            title: 'Q1 Economic Sectors',
+            short: 'Q1',
+            html: `
+              <span class="slide-badge">Question 1</span>
+              <div class="main-question">1. Economic activities can be divided into three sectors as primary, secondary and tertiary based on their general characteristics.</div>
+              ${subQ(
+                'a) Find out the statements related to the primary sector from the statements given below.',
+                `<ol type="i" class="statement-list">
+                  <li>The sector includes activities that directly utilize natural resources.</li>
+                  <li>The sector includes all areas of service activities.</li>
+                  <li>The sector known as agricultural sector.</li>
+                  <li>The sector that gives importance to industries.</li>
+                </ol>` + opts(['A. i, ii', 'B. i, iii', 'C. i, iv', 'D. ii, iii']),
+                '<strong>B. i, iii</strong>'
+              )}
+              ${subQ(
+                'b) Explain with examples how the primary, secondary and tertiary sectors relate with each other?',
+                '',
+                `All three economic sectors are interdependent:<ul>
+                  <li><strong>Example (Cotton/Textiles):</strong> Farmers grow cotton (<em>Primary sector</em>). Textile factories spin and weave cotton into cloth (<em>Secondary sector</em>). Transport, banking, and shops help sell the cloth to consumers (<em>Tertiary sector</em>).</li>
+                  <li>Similarly, agriculture needs tractors/fertilizers from industries (Secondary) and transport/loans (Tertiary).</li>
+                </ul>`
+              )}
+            `
+          },
+          {
+            title: 'Q2 Agriculture & Silk Route',
+            short: 'Q2',
+            html: `
+              <span class="slide-badge">Question 2</span>
+              <div class="main-question">2. The spread of agriculture led to various changes in human life.</div>
+              ${subQ(
+                'a) How did the spread of agriculture help in the formation of cities? Prepare a note.',
+                '',
+                `<ul>
+                  <li>Agriculture ensured surplus food production, so not everyone had to spend all their time hunting or farming.</li>
+                  <li>People began to settle permanently in fertile river valleys, leading to population growth and villages.</li>
+                  <li>Some people took up crafts (pottery, weaving, metalworking), administration, and trade.</li>
+                  <li>Surplus goods encouraged trade and exchange centres, which gradually grew into towns and cities.</li>
+                </ul>`
+              )}
+              ${subQ(
+                'b) Which are the continents that maintained commercial relationship through silk route?',
+                opts(['A. Asia – Europe – Africa', 'B. Asia – South America – Africa', 'C. Asia – North America – Europe', 'D. Asia – Africa – North America']),
+                '<strong>A. Asia – Europe – Africa</strong>'
+              )}
+            `
+          },
+          {
+            title: 'Q3 (A) Cultural Changes',
+            short: 'Q3(A)',
+            html: `
+              <span class="slide-badge">Question 3 (A)</span>
+              <div class="main-question">3.(A) Cultural changes mean the transformation that happens in the elements of culture across time.</div>
+              ${subQ(
+                'a) Arrange the given table in the correct order.',
+                `<table class="q-table"><thead><tr><th>Indicators</th><th>Cultural change</th></tr></thead><tbody>
+                  <tr><td>i. There are partial changes in one's own culture due to the influence of another culture. At the same time many elements of one's own culture are sustained.</td><td>a) Cultural diffusion</td></tr>
+                  <tr><td>ii. One culture completely dominates another culture.</td><td>b) Acculturation</td></tr>
+                  <tr><td>iii. The unique characteristic of one culture blend into another culture.</td><td>c) Cultural assimilation</td></tr>
+                </tbody></table>` + opts(['A. i – b, ii – a, iii – c', 'B. i – c, ii – b, iii – a', 'C. i – b, ii – c, iii – a', 'D. i – a, ii – c, iii – b']),
+                '<strong>C. i – b, ii – c, iii – a</strong> (i → Acculturation; ii → Cultural assimilation; iii → Cultural diffusion)'
+              )}
+              ${subQ(
+                'b) "The development of technology leads to cultural innovation". Do you agree with this statement? Explain with examples.',
+                '',
+                `<strong>Yes, I agree.</strong> Technological progress introduces new tools and ways of living that create new cultural practices and innovations:<ul>
+                  <li><strong>Communication &amp; Digital Culture:</strong> Internet, smartphones, and social media transformed how people communicate, learn, work, and celebrate festivals.</li>
+                  <li><strong>Printing &amp; Media:</strong> Printing technology spread books and ideas worldwide; cinema, photography, and digital art created new art forms.</li>
+                  <li><strong>Agriculture &amp; Transport:</strong> Modern machines and rapid transport changed food habits, travel, and lifestyle.</li>
+                </ul>`
+              )}
+            `
+          },
+          {
+            title: 'Q3 (B) Culture Features',
+            short: 'Q3(B)',
+            html: `
+              <span class="slide-badge">Question 3 (B)</span><span class="slide-badge or-badge">OR Option</span>
+              <div class="main-question">3.(B) Culture is what we traditionally receive as members of society. As such culture has many characteristics.</div>
+              <div class="news-box">
+                <h5>Cultural Day Celebrated at the School</h5>
+                <strong>Puranattukara:</strong> Cultural Day celebration was organized at the school by the Social Science Club. Students from different states presented their costumes, dances and food styles. The headmaster mentioned in his inaugural speech that culture, like science is a force that connects people across the world.
+              </div>
+              ${subQ(
+                'a) Find out which feature of culture is connected to the above news.',
+                opts(['A. Culture is symbolic.', 'B. Culture is customary.', 'C. Culture is dynamic.', 'D. Culture is shared.']),
+                '<strong>D. Culture is shared.</strong>'
+              )}
+              ${subQ(
+                'b) Why is it said that culture is learned? Explain.',
+                '',
+                `Culture is not inherited biologically at birth; rather, every individual acquires language, customs, values, habits, and traditions through the process of <strong>socialisation</strong>—by observing and interacting with family, school, friends, media, and society.`
+              )}
+            `
+          },
+          {
+            title: 'Q4 (A) World Continents Map',
+            short: 'Q4(A)',
+            html: `
+              <span class="slide-badge">Question 4 (A)</span>
+              <div class="main-question">4.(A) 'Continents are large land masses located between oceans.' Observe the map.</div>
+              ${svgWorldMap('en')}
+              ${subQ(
+                'a) Which is the western border of South America on the map?',
+                opts(['A) Pacific Ocean', 'B) Arctic Ocean', 'C) Indian Ocean', 'D) Africa']),
+                '<strong>A) Pacific Ocean</strong>'
+              )}
+              ${subQ(
+                'b) Prepare a note comparing the characteristics of the continents of Asia and Australia using the given hints.<br/><small>Hints: Size • Physiography • Human life • Weather</small>',
+                '',
+                `<table class="q-table"><thead><tr><th>Feature</th><th>Asia</th><th>Australia</th></tr></thead><tbody>
+                  <tr><td><strong>Size</strong></td><td>Largest continent in the world</td><td>Smallest continent (an island continent)</td></tr>
+                  <tr><td><strong>Physiography</strong></td><td>Himalayas (highest peak Mt. Everest), vast plains, plateaus (Tibet), deserts</td><td>Great Dividing Range, Great Australian Desert, central lowlands, Great Barrier Reef</td></tr>
+                  <tr><td><strong>Weather</strong></td><td>Extreme diversity (polar cold in north, equatorial heat, monsoon climate)</td><td>Mostly tropical and temperate; dry arid interior</td></tr>
+                  <tr><td><strong>Human life</strong></td><td>Most populous continent; agriculture, IT, industries, ancient civilizations</td><td>Low population density; sheep rearing, mining, wheat cultivation, modern cities along coasts</td></tr>
+                </tbody></table>`
+              )}
+            `
+          },
+          {
+            title: 'Q4 (B) Continent Features',
+            short: 'Q4(B)',
+            html: `
+              <span class="slide-badge">Question 4 (B)</span><span class="slide-badge or-badge">OR Option</span>
+              <div class="main-question">4.(B) Each continent has unique geographical features.</div>
+              ${subQ(
+                'a) Find out the correct order.',
+                `<table class="q-table"><thead><tr><th>Geographical Features</th><th>Continent</th></tr></thead><tbody>
+                  <tr><td>i. Mount Everest</td><td>a) Africa</td></tr>
+                  <tr><td>ii. Sahara Desert</td><td>b) South America</td></tr>
+                  <tr><td>iii. Amazon Rainforest</td><td>c) Asia</td></tr>
+                </tbody></table>` + opts(['A. i – a, ii – b, iii – c', 'B. i – c, ii – a, iii – b', 'C. i – b, ii – a, iii – c', 'D. i – c, ii – b, iii – a']),
+                '<strong>B. i – c, ii – a, iii – b</strong> (Mount Everest → Asia; Sahara Desert → Africa; Amazon Rainforest → South America)'
+              )}
+              ${subQ(
+                'b) Prepare a note comparing the features of the continents North America and South America using the given hints.<br/><small>Hints: Boundaries • Climate • Physiography • Human life</small>',
+                '',
+                `<table class="q-table"><thead><tr><th>Feature</th><th>North America</th><th>South America</th></tr></thead><tbody>
+                  <tr><td><strong>Boundaries</strong></td><td>N: Arctic Ocean, E: Atlantic Ocean, W: Pacific Ocean, S: Panama Canal</td><td>N: Caribbean Sea, E: Atlantic Ocean, W: Pacific Ocean, S: Southern Ocean</td></tr>
+                  <tr><td><strong>Physiography</strong></td><td>Rocky Mountains, Appalachian Mountains, Great Plains, Great Lakes</td><td>Andes Mountains (longest chain), Amazon Basin, Pampas grasslands, Brazilian Highlands</td></tr>
+                  <tr><td><strong>Climate</strong></td><td>Polar/Arctic in north to temperate and tropical in south</td><td>Mostly tropical equatorial &amp; humid climate; temperate in south</td></tr>
+                  <tr><td><strong>Human life</strong></td><td>High industrial &amp; agricultural development (wheat/corn), urbanized</td><td>Rich biodiversity, coffee/cattle farming, mining, diverse indigenous &amp; Latin culture</td></tr>
+                </tbody></table>`
+              )}
+            `
+          },
+          {
+            title: 'Q5 Megalithic Age',
+            short: 'Q5',
+            html: `
+              <span class="slide-badge">Question 5</span>
+              <div class="main-question">5. The evidences of the Megalithic Age found in most parts of South India.</div>
+              ${svgMegalithicPics('en')}
+              ${subQ(
+                'a) Which of the following are associated with Megalithic monuments?',
+                opts(['A. Battles', 'B. Trade', 'C. Cremation Practices', 'D. Agriculture']),
+                '<strong>C. Cremation Practices</strong> (Burial / funeral practices of the Megalithic Age)'
+              )}
+              ${subQ(
+                'b) Prepare a note including the features of the Megalithic Age.',
+                '',
+                `<ul>
+                  <li>Large stones (megaliths) were erected over burial sites as monuments (e.g., Thoppikkallu, Kudakkallu, Naatukallu, Muniyara, Nannangadi/urn burials).</li>
+                  <li>Use of <strong>iron tools and weapons</strong> became widespread during this period (Iron Age in South India).</li>
+                  <li><strong>Black and Red Ware</strong> pottery was commonly made and placed in burials along with beads and iron implements.</li>
+                  <li>Agriculture (millet, rice) and cattle rearing were the main occupations.</li>
+                </ul>`
+              )}
+            `
+          },
+          {
+            title: 'Q6 Bronze Age Culture',
+            short: 'Q6',
+            html: `
+              <span class="slide-badge">Question 6</span>
+              <div class="main-question">6. Cultures were formed as a result of changes in human life during the Bronze Age.</div>
+              ${subQ(
+                'a) Which Bronze Age culture is the given clues related to?',
+                `<div class="word-box" style="text-align:left;"><ul>
+                  <li>Formed in the Nile Valley.</li>
+                  <li>The written scripts are known as hieroglyphics.</li>
+                  <li>Agriculture was the main livelihood of the people.</li>
+                  <li>The kings are known as pharaohs.</li>
+                </ul></div>`,
+                '<strong>Egyptian Civilization</strong>'
+              )}
+              ${subQ(
+                'b) Explain the changes in the lifestyle of humans from the Stone Age to the Bronze Age.',
+                '',
+                `<ul>
+                  <li><strong>Tools &amp; Metal:</strong> Humans progressed from stone tools to making stronger tools and weapons out of copper and bronze.</li>
+                  <li><strong>Settled Agriculture &amp; Cities:</strong> Hunter-gatherer life gave way to settled farming in fertile river valleys, surplus food, and the rise of cities.</li>
+                  <li><strong>Occupations &amp; Trade:</strong> Specialized artisans (potters, weavers, metalworkers) and merchants emerged; trade expanded.</li>
+                  <li><strong>Writing, Governance &amp; Architecture:</strong> Scripts (like hieroglyphics, cuneiform), calendars, organized kingdoms/laws, and monumental structures (pyramids, ziggurats) developed.</li>
+                </ul>`
+              )}
+            `
+          }
+        ]
+      },
+
+      /* ---------------- CLASS 6 MALAYALAM MEDIUM (A - 605) ---------------- */
+      {
+        id: 'c6-mm',
+        tabLabel: 'Class 6 (MM)',
+        headerTitle: 'ക്ലാസ് 6 സാമൂഹ്യശാസ്ത്രം — മലയാളം മീഡിയം (A – 605)',
+        slides: [
+          {
+            title: 'Cover & Instructions',
+            short: 'മുഖചിത്രം',
+            html: coverSlide({
+              badge: 'ക്ലാസ് 6 • മലയാളം മീഡിയം', code: '605',
+              board: 'സമഗ്ര ശിക്ഷാ കേരളം', exam: 'ആത്യന്തിക വിലയിരുത്തൽ II 2025-2026',
+              subject: 'സാമൂഹ്യശാസ്ത്രം', cls: 'ക്ലാസ്: 6', paperCodeLabel: 'A – 605', time: 'സമയം: 2 മണിക്കൂർ 15 മിനിറ്റ്',
+              instrTitle: 'നിർദേശങ്ങൾ',
+              instr: [
+                'ആകെ സമയത്തിന്റെ ആദ്യത്തെ 15 മിനിറ്റ് സമാശ്വാസ സമയമാണ്. ഈ സമയം ചോദ്യങ്ങൾ വായിച്ചുമനസ്സിലാക്കാനും ഉത്തരങ്ങൾ ആസൂത്രണം ചെയ്യാനും ഉപയോഗിക്കുക.',
+                '6 ചോദ്യങ്ങൾക്ക് ഉത്തരം എഴുതണം. ചോദ്യങ്ങളിലെ ഉപചോദ്യങ്ങൾക്കെല്ലാം ഉത്തരം എഴുതണം.',
+                '<strong>3, 4</strong> ചോദ്യങ്ങൾക്ക് ചോയ്സ് ഉണ്ട്. ചോയ്സുള്ള ചോദ്യങ്ങളിൽ A, B എന്നീ പിരിവുകളിൽ ഒന്നിന് മാത്രം ഉത്തരം എഴുതിയാൽ മതി.'
+              ]
+            })
+          },
+          {
+            title: 'Q1 സാമ്പത്തിക മേഖലകൾ',
+            short: 'ചോദ്യം 1',
+            html: `
+              <span class="slide-badge">ചോദ്യം 1</span>
+              <div class="main-question">1. സാമ്പത്തിക പ്രവർത്തനങ്ങളെ അവയുടെ പൊതു സ്വഭാവമനുസരിച്ച് പ്രാഥമിക, ദ്വിതീയ, തൃതീയ എന്നീ മൂന്ന് മേഖലകളായി തിരിച്ചിരിക്കുന്നു.</div>
+              ${subQ(
+                'a) നൽകിയിരിക്കുന്നവയിൽ പ്രാഥമിക മേഖലയുമായി ബന്ധപ്പെട്ട പ്രസ്താവനകൾ കണ്ടെത്തുക.',
+                `<ol type="i" class="statement-list">
+                  <li>പ്രകൃതിവിഭവങ്ങൾ നേരിട്ട് ഉപയോഗപ്പെടുത്തി നടത്തുന്ന പ്രവർത്തനങ്ങൾ ഉൾപ്പെടുന്ന മേഖല</li>
+                  <li>സേവന പ്രവർത്തനങ്ങൾ ഉൾപ്പെടുന്ന മേഖല</li>
+                  <li>കാർഷിക മേഖല എന്നറിയപ്പെടുന്ന മേഖല</li>
+                  <li>വ്യവസായത്തിന് പ്രാധാന്യമുള്ള മേഖല</li>
+                </ol>` + opts(['A. i, ii', 'B. i, iii', 'C. i, iv', 'D. ii, iii']),
+                '<strong>B. i, iii</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) പ്രാഥമിക, ദ്വിതീയ, തൃതീയ മേഖലകൾ എങ്ങനെയെല്ലാം പരസ്പരം ബന്ധപ്പെട്ടിരിക്കുന്നു? ഉദാഹരണ സഹിതം വ്യക്തമാക്കുക.',
+                '',
+                `മൂന്ന് സാമ്പത്തിക മേഖലകളും പരസ്പരം ആശ്രയിച്ചാണ് പ്രവർത്തിക്കുന്നത്:<ul>
+                  <li><strong>ഉദാഹരണം (പരുത്തി വസ്ത്ര നിർമ്മാണം):</strong> കർഷകർ പരുത്തി കൃഷി ചെയ്യുന്നത് <em>പ്രാഥമിക മേഖലയാണ്</em>. ഫാക്ടറികളിൽ പരുത്തിയിൽ നിന്ന് തുണി നെയ്യുന്നത് <em>ദ്വിതീയ മേഖലയാണ്</em>. ആ തുണി വിപണിയിലെത്തിക്കുന്ന ഗതാഗതം, ബാങ്കിംഗ്, കച്ചവടം എന്നിവ <em>തൃതീയ മേഖലയാണ്</em>.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q2 കൃഷിയും പട്ടുപാതയും',
+            short: 'ചോദ്യം 2',
+            html: `
+              <span class="slide-badge">ചോദ്യം 2</span>
+              <div class="main-question">2. കൃഷിയുടെ വ്യാപനം മനുഷ്യന്റെ ജീവിതത്തിൽ വിവിധ മാറ്റങ്ങൾക്ക് കാരണമായി.</div>
+              ${subQ(
+                'a) കൃഷിയുടെ വ്യാപനം നഗരങ്ങളുടെ രൂപീകരണത്തിന് സഹായകരമായത് എങ്ങനെയാണ്? കുറിപ്പ് തയ്യാറാക്കുക.',
+                '',
+                `<ul>
+                  <li>കൃഷിയിലൂടെ ഭക്ഷ്യോൽപ്പാദനത്തിൽ മിച്ചം (surplus) ഉണ്ടായതോടെ സ്ഥിരതാമസം ആരംഭിച്ചു.</li>
+                  <li>നദീതടങ്ങളിൽ ജനസംഖ്യ വർധിക്കുകയും ഗ്രാമങ്ങൾ വളരുകയും ചെയ്തു.</li>
+                  <li>കൈത്തൊഴിലുകൾ (മൺപാത്ര നിർമ്മാണം, നെയ്ത്ത്, ലോഹപ്പണി), വ്യാപാരം, ഭരണം എന്നിവയിൽ ആളുകൾ ഏർപ്പെടാൻ തുടങ്ങി.</li>
+                  <li>മിച്ചമുള്ള ഉൽപ്പന്നങ്ങളുടെ കച്ചവടം വർധിച്ചതോടെ വ്യാപാര കേന്ദ്രങ്ങൾ നഗരങ്ങളായി വളർന്നു.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) പട്ടുപാതയിലൂടെ വാണിജ്യബന്ധം നിലനിർത്തിയിരുന്ന ഭൂഖണ്ഡങ്ങൾ ഏതെല്ലാം?',
+                opts(['A. ഏഷ്യ – യൂറോപ്പ് – ആഫ്രിക്ക', 'B. ഏഷ്യ – തെക്കേ അമേരിക്ക – ആഫ്രിക്ക', 'C. ആഫ്രിക്ക – വടക്കേ അമേരിക്ക – യൂറോപ്പ്', 'D. ഏഷ്യ – ആഫ്രിക്ക – വടക്കേ അമേരിക്ക']),
+                '<strong>A. ഏഷ്യ – യൂറോപ്പ് – ആഫ്രിക്ക</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q3 (A) സാംസ്കാരിക മാറ്റം',
+            short: 'ചോദ്യം 3(A)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 3 (A)</span>
+              <div class="main-question">3.(A) വിവിധ സംസ്കാര ഘടകങ്ങളിൽ കാലാകാലങ്ങളിലുണ്ടാകുന്ന പരിവർത്തനത്തെയാണ് സാംസ്കാരിക മാറ്റം എന്നത് കൊണ്ട് അർത്ഥമാക്കുന്നത്.</div>
+              ${subQ(
+                'a) തന്നിരിക്കുന്ന പട്ടിക അനുയോജ്യമായ വിധത്തിൽ ക്രമീകരിക്കുക.',
+                `<table class="q-table"><thead><tr><th>സൂചകങ്ങൾ</th><th>സാംസ്കാരിക മാറ്റം</th></tr></thead><tbody>
+                  <tr><td>i. മറ്റൊരു സംസ്കാരത്തിന്റെ സ്വാധീനത്താൽ സ്വന്തം സംസ്കാരത്തിൽ ഭാഗികമായ മാറ്റങ്ങൾ ഉണ്ടാകാറുണ്ട്. അതേ സമയം, സ്വന്തം സംസ്കാരത്തിന്റെ പല ഘടകങ്ങളും നിലനിർത്തുകയും ചെയ്യുന്നു.</td><td>a) സാംസ്കാരിക വ്യാപനം</td></tr>
+                  <tr><td>ii. ഒരു സംസ്കാരം മറ്റൊരു സംസ്കാരത്തെ പൂർണമായും കീഴ്പ്പെടുത്തുന്നു</td><td>b) അന്യസംസ്കാരമാർജ്ജിക്കൽ</td></tr>
+                  <tr><td>iii. ഒരു സംസ്കാരത്തിന്റെ തനത് സവിശേഷതകൾ മറ്റൊരു സംസ്കാരത്തിലേക്ക് കലരുന്നു</td><td>c) സാംസ്കാരിക സ്വാംശീകരണം</td></tr>
+                </tbody></table>` + opts(['A. i – b, ii – a, iii – c', 'B. i – c, ii – b, iii – a', 'C. i – b, ii – c, iii – a', 'D. i – a, ii – c, iii – b']),
+                '<strong>C. i – b, ii – c, iii – a</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) “സാങ്കേതിക വിദ്യയുടെ വികസനം സാംസ്കാരിക നവീകരണത്തിന് കാരണമാകുന്നുണ്ട്”. ഈ പ്രസ്താവനയോട് നിങ്ങൾ യോജിക്കുന്നുണ്ടോ? ഉദാഹരണ സഹിതം വിശദമാക്കുക.',
+                '',
+                `<strong>അതെ, യോജിക്കുന്നു.</strong> സാങ്കേതികവിദ്യയിലെ വളർച്ച പുതിയ ആശയവിനിമയ രീതികൾക്കും ജീവിതശൈലിക്കും കാരണമാകുന്നു:<ul>
+                  <li>ഇന്റർനെറ്റ്, സ്മാർട്ട്ഫോൺ, സോഷ്യൽ മീഡിയ എന്നിവ ആശയവിനിമയം, വിദ്യാഭ്യാസം, വിനോദം എന്നിവയിൽ വലിയ മാറ്റങ്ങൾ വരുത്തി.</li>
+                  <li>അച്ചടിയന്ത്രം, സിനിമ, ഡിജിറ്റൽ മാധ്യമങ്ങൾ എന്നിവ പുതിയ കലാരൂപങ്ങൾക്കും വിജ്ഞാന വ്യാപനത്തിനും വഴിയൊരുക്കി.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q3 (B) സംസ്കാര സവിശേഷത',
+            short: 'ചോദ്യം 3(B)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 3 (B)</span><span class="slide-badge or-badge">അല്ലെങ്കിൽ</span>
+              <div class="main-question">3.(B) സമൂഹത്തിലെ അംഗങ്ങൾ എന്ന നിലയിൽ നമുക്ക് പരമ്പരാഗതമായി ലഭിക്കുന്നതാണ് സംസ്കാരം. ഇത്തരത്തിൽ സംസ്കാരത്തിന് നിരവധി സവിശേഷതകളുണ്ട്.</div>
+              <div class="news-box">
+                <h5>സ്കൂളിൽ സാംസ്കാരിക ദിനം ആചരിച്ചു.</h5>
+                <strong>പുറനാട്ടുകര:</strong> സാമൂഹ്യശാസ്ത്ര ക്ലബ്ബിന്റെ ആഭിമുഖ്യത്തിൽ സ്കൂളിൽ സാംസ്കാരിക ദിനം സംഘടിപ്പിച്ചു. വിവിധ സംസ്ഥാനങ്ങളിലെ വിദ്യാർത്ഥികൾ അവരുടെ വേഷങ്ങൾ, നൃത്തങ്ങൾ, ഭക്ഷണരീതികൾ എന്നിവ അവതരിപ്പിച്ചു. ശാസ്ത്രം പോലെതന്നെ സംസ്കാരവും മനുഷ്യരെ ബന്ധിപ്പിക്കുന്ന ശക്തിയാണെന്ന് ഹെഡ്മാസ്റ്റർ ഉദ്ഘാടന പ്രസംഗത്തിൽ സൂചിപ്പിച്ചു.
+              </div>
+              ${subQ(
+                'a) സംസ്കാരത്തിന്റെ ഏത് സവിശേഷതയുമായാണ് ഈ വാർത്ത ബന്ധപ്പെട്ടിരിക്കുന്നതെന്ന് കണ്ടെത്തുക',
+                opts(['A. സംസ്കാരം പ്രതീകാത്മകമാണ്', 'B. സംസ്കാരം സാമ്പ്രദായികമാണ്', 'C. സംസ്കാരം ചലനാത്മകമാണ്', 'D. സംസ്കാരം പങ്കുവയ്ക്കുന്നതാണ്.']),
+                '<strong>D. സംസ്കാരം പങ്കുവയ്ക്കുന്നതാണ്.</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) സംസ്കാരം പഠിച്ചെടുക്കുന്നതാണ് എന്ന് പറയുന്നത് എന്തുകൊണ്ട്? വിശദമാക്കുക.',
+                '',
+                `സംസ്കാരം ജനിക്കുമ്പോൾ തന്നെ ജന്മസിദ്ധമായി ലഭിക്കുന്നതല്ല. കുടുംബം, വിദ്യാലയം, സമൂഹം, മാധ്യമങ്ങൾ എന്നിവയുമായുള്ള സമ്പർക്കത്തിലൂടെയും <strong>സാമൂഹ്യവൽക്കരണത്തിലൂടെയും (Socialisation)</strong> ഓരോ വ്യക്തിയും ഭാഷ, ആചാരങ്ങൾ, മൂല്യങ്ങൾ, ജീവിതരീതികൾ എന്നിവ പഠിച്ചെടുക്കുകയാണ് ചെയ്യുന്നത്.`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q4 (A) ലോകഭൂപടം',
+            short: 'ചോദ്യം 4(A)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 4 (A)</span>
+              <div class="main-question">4.(A) ‘സമുദ്രങ്ങൾക്കിടയിലായി സ്ഥിതിചെയ്യുന്ന അതിവിശാലമായ കരഭാഗങ്ങളാണ് ഭൂഖണ്ഡങ്ങൾ’ ഭൂപടം നിരീക്ഷിക്കൂ...</div>
+              ${svgWorldMap('ml')}
+              ${subQ(
+                'a) ഭൂപടത്തിൽ തെക്കേ അമേരിക്കയുടെ പടിഞ്ഞാറേ അതിര് ഏതാണ്?',
+                opts(['A) പസഫിക് സമുദ്രം', 'B) ആർട്ടിക് സമുദ്രം', 'C) ഇന്ത്യൻ മഹാസമുദ്രം', 'D) ആഫ്രിക്ക']),
+                '<strong>A) പസഫിക് സമുദ്രം</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) തന്നിരിക്കുന്ന സൂചകങ്ങളുടെ അടിസ്ഥാനത്തിൽ ഏഷ്യ, ആസ്ത്രേലിയ എന്നീ ഭൂഖണ്ഡങ്ങളുടെ സവിശേഷതകൾ താരതമ്യം ചെയ്ത് കുറിപ്പ് തയ്യാറാക്കുക.<br/><small>സൂചകങ്ങൾ: വലിപ്പം • ഭൂപ്രകൃതി • ജനജീവിതം • കാലാവസ്ഥ</small>',
+                '',
+                `<table class="q-table"><thead><tr><th>സൂചകങ്ങൾ</th><th>ഏഷ്യ</th><th>ആസ്ത്രേലിയ</th></tr></thead><tbody>
+                  <tr><td><strong>വലിപ്പം</strong></td><td>ലോകത്തിലെ ഏറ്റവും വലിയ ഭൂഖണ്ഡം</td><td>ഏറ്റവും ചെറിയ ഭൂഖണ്ഡം (ദ്വീപ് ഭൂഖണ്ഡം)</td></tr>
+                  <tr><td><strong>ഭൂപ്രകൃതി</strong></td><td>ഹിമാലയം (എവറസ്റ്റ് കൊടുമുടി), വിസ്തൃത സമതലങ്ങൾ, പീഠഭൂമികൾ, മരുഭൂമികൾ</td><td>ഗ്രേറ്റ് ഡിവൈഡിംഗ് റേഞ്ച്, മരുഭൂമികൾ, മധ്യസമതലങ്ങൾ, ഗ്രേറ്റ് ബാരിയർ റീഫ്</td></tr>
+                  <tr><td><strong>കാലാവസ്ഥ</strong></td><td>വൈവിധ്യമാർന്ന കാലാവസ്ഥ (വടക്ക് അതിശൈത്യം, മൺസൂൺ, ഭൂമധ്യരേഖാ ചൂട്)</td><td>പ്രധാനമായും ഉഷ്ണമേഖലാ, മിതോഷ്ണ കാലാവസ്ഥ; ഉൾഭാഗം വരണ്ടതാണ്</td></tr>
+                  <tr><td><strong>ജനജീവിതം</strong></td><td>ഏറ്റവും കൂടുതൽ ജനസംഖ്യ; കൃഷി, വ്യവസായം, പ്രാചീന സംസ്കാരങ്ങൾ</td><td>ജനസംഖ്യ കുറവ്; ചെമ്മരിയാട് വളർത്തൽ, ഖനനം, ഗോതമ്പുകൃഷി, തീരദേശ നഗരങ്ങൾ</td></tr>
+                </tbody></table>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q4 (B) ഭൂഖണ്ഡ സവിശേഷതകൾ',
+            short: 'ചോദ്യം 4(B)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 4 (B)</span><span class="slide-badge or-badge">അല്ലെങ്കിൽ</span>
+              <div class="main-question">4.(B) ഓരോ ഭൂഖണ്ഡത്തിനും തനതായ ഭൂമിശാസ്ത്ര സവിശേഷതകളുണ്ട്.</div>
+              ${subQ(
+                'a) നൽകിയിരിക്കുന്നവയിൽ ശരിയായ ക്രമം കണ്ടെത്തുക.',
+                `<table class="q-table"><thead><tr><th>ഭൂപ്രകൃതി സവിശേഷതകൾ</th><th>ഭൂഖണ്ഡം</th></tr></thead><tbody>
+                  <tr><td>i. എവറസ്റ്റ് കൊടുമുടി</td><td>a) ആഫ്രിക്ക</td></tr>
+                  <tr><td>ii. സഹാറ മരുഭൂമി</td><td>b) തെക്കേ അമേരിക്ക</td></tr>
+                  <tr><td>iii. ആമസോൺ മഴക്കാടുകൾ</td><td>c) ഏഷ്യ</td></tr>
+                </tbody></table>` + opts(['A. i – a, ii – b, iii – c', 'B. i – c, ii – a, iii – b', 'C. i – b, ii – a, iii – c', 'D. i – c, ii – b, iii – a']),
+                '<strong>B. i – c, ii – a, iii – b</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) വടക്കേ അമേരിക്ക, തെക്കേ അമേരിക്ക എന്നീ ഭൂഖണ്ഡങ്ങളുടെ സവിശേഷതകൾ തന്നിരിക്കുന്ന സൂചകങ്ങൾ ഉപയോഗപ്പെടുത്തി താരതമ്യം ചെയ്ത് കുറിപ്പ് തയ്യാറാക്കുക.<br/><small>സൂചകങ്ങൾ: അതിരുകൾ • കാലാവസ്ഥ • ഭൂപ്രകൃതി • ജനജീവിതം</small>',
+                '',
+                `<table class="q-table"><thead><tr><th>സൂചകങ്ങൾ</th><th>വടക്കേ അമേരിക്ക</th><th>തെക്കേ അമേരിക്ക</th></tr></thead><tbody>
+                  <tr><td><strong>അതിരുകൾ</strong></td><td>വടക്ക്: ആർട്ടിക്, കിഴക്ക്: അറ്റ്ലാന്റിക്, പടിഞ്ഞാറ്: പസഫിക്, തെക്ക്: പനാമ കനാൽ</td><td>വടക്ക്: കരീബിയൻ കടൽ, കിഴക്ക്: അറ്റ്ലാന്റിക്, പടിഞ്ഞാറ്: പസഫിക്, തെക്ക്: ദക്ഷിണ സമുദ്രം</td></tr>
+                  <tr><td><strong>ഭൂപ്രകൃതി</strong></td><td>റോക്കി പർവ്വതനിര, അപ്പലേച്ചിയൻ, മഹാസമതലങ്ങൾ, മഹാതടാകങ്ങൾ</td><td>ആൻഡീസ് പർവ്വതനിര, ആമസോൺ തടം, പാമ്പാസ് പുൽമേടുകൾ, ബ്രസീലിയൻ പീഠഭൂമി</td></tr>
+                  <tr><td><strong>കാലാവസ്ഥ</strong></td><td>വടക്ക് ധ്രുവീയ ശൈത്യം, മധ്യഭാഗത്ത് മിതോഷ്ണ കാലാവസ്ഥ, തെക്ക് ഉഷ്ണമേഖല</td><td>പ്രധാനമായും ഉഷ്ണമേഖലാ, ഭൂമധ്യരേഖാ കാലാവസ്ഥ; തെക്കേ അറ്റത്ത് തണുപ്പ്</td></tr>
+                  <tr><td><strong>ജനജീവിതം</strong></td><td>വ്യവസായ-കാർഷിക പുരോഗതി, വൻനഗരങ്ങൾ, ഉയർന്ന ജീവിതനിലവാരം</td><td>കാപ്പി, കന്നുകാലി വളർത്തൽ, ഖനനം, സമ്പന്നമായ ജൈവവൈവിധ്യം</td></tr>
+                </tbody></table>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q5 മഹാശിലായുഗം',
+            short: 'ചോദ്യം 5',
+            html: `
+              <span class="slide-badge">ചോദ്യം 5</span>
+              <div class="main-question">5. മഹാശിലായുഗത്തിന്റെ തെളിവുകൾ ദക്ഷിണേന്ത്യയിലെ മിക്ക ഭാഗങ്ങളിലും കാണപ്പെടുന്നു.</div>
+              ${svgMegalithicPics('ml')}
+              ${subQ(
+                'a) മഹാശിലായുഗ സ്മാരകങ്ങൾ തന്നിരിക്കുന്നവയിൽ ഏതുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു?',
+                opts(['A. യുദ്ധങ്ങൾ', 'B. വ്യാപാരം', 'C. ശവസംസ്കാര രീതി', 'D. കൃഷി']),
+                '<strong>C. ശവസംസ്കാര രീതി</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) മഹാശിലായുഗത്തിന്റെ സവിശേഷതകൾ ഉൾപ്പെടുത്തി കുറിപ്പ് തയ്യാറാക്കുക.',
+                '',
+                `<ul>
+                  <li>ശവസംസ്കാര സ്ഥലങ്ങൾക്ക് മുകളിൽ വലിയ കല്ലുകൾ നാട്ടി സ്മാരകങ്ങൾ നിർമ്മിച്ചിരുന്നു (തൊപ്പിക്കല്ല്, കുടക്കല്ല്, നാട്ടുകല്ല്, മുനിയറ, നന്നങ്ങാടികൾ).</li>
+                  <li><strong>ഇരുമ്പ് ഉപകരണങ്ങളുടെയും ആയുധങ്ങളുടെയും</strong> ഉപയോഗം വ്യാപകമായി.</li>
+                  <li>കറുപ്പും ചുവപ്പും നിറത്തിലുള്ള മൺപാത്രങ്ങൾ (Black and Red Ware) നിർമ്മിച്ച് ശവകുടീരങ്ങളിൽ നിക്ഷേപിച്ചിരുന്നു.</li>
+                  <li>കൃഷിയും കന്നുകാലി വളർത്തലുമായിരുന്നു പ്രധാന തൊഴിലുകൾ.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q6 വെങ്കലയുഗ സംസ്കാരം',
+            short: 'ചോദ്യം 6',
+            html: `
+              <span class="slide-badge">ചോദ്യം 6</span>
+              <div class="main-question">6. വെങ്കലയുഗത്തിൽ മനുഷ്യ ജീവിതത്തിലുണ്ടായ മാറ്റങ്ങളുടെ ഫലമായി സംസ്കാരങ്ങൾ രൂപപ്പെട്ടു.</div>
+              ${subQ(
+                'a) നൽകിയിരിക്കുന്ന സൂചനകൾ ഏത് വെങ്കലയുഗ സംസ്കാരവുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു.',
+                `<div class="word-box" style="text-align:left;"><ul>
+                  <li>നൈൽ നദീതടത്തിൽ രൂപം കൊണ്ടു.</li>
+                  <li>എഴുത്ത് ലിപി ഹൈറോഗ്ലിഫിക്സ് എന്നറിയപ്പെടുന്നു.</li>
+                  <li>കൃഷിയായിരുന്നു ജനങ്ങളുടെ പ്രധാന ജീവിതമാർഗം</li>
+                  <li>രാജാക്കന്മാർ ഫറവോ എന്ന പേരിൽ അറിയപ്പെടുന്നു.</li>
+                </ul></div>`,
+                '<strong>ഈജിപ്ഷ്യൻ സംസ്കാരം</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) ശിലായുഗത്തിൽ നിന്നും വെങ്കലയുഗത്തിലെത്തിയ മനുഷ്യരുടെ ജീവിതരീതിയിൽ വന്ന മാറ്റങ്ങളെക്കുറിച്ച് വിശദമാക്കുക.',
+                '',
+                `<ul>
+                  <li><strong>ഉപകരണങ്ങൾ:</strong> കല്ലുകൊണ്ടുള്ള ആയുധങ്ങളിൽ നിന്ന് ചെമ്പും വെളുത്തീയവും ചേർത്തുണ്ടാക്കിയ ഉറപ്പുള്ള വെങ്കല ഉപകരണങ്ങളിലേക്ക് മാറി.</li>
+                  <li><strong>കൃഷിയും നഗരങ്ങളും:</strong> നദീതടങ്ങളിൽ സ്ഥിരതാമസവും കാർഷിക മിച്ചവും ഉണ്ടാവുകയും നഗരങ്ങൾ രൂപപ്പെടുകയും ചെയ്തു.</li>
+                  <li><strong>തൊഴിൽ വൈവിധ്യവും വ്യാപാരവും:</strong> കരകൗശല വിദഗ്ദ്ധരും വ്യാപാരികളും ഉയർന്നുവന്നു; ദൂരദേശങ്ങളുമായി കച്ചവടം നടന്നു.</li>
+                  <li><strong>ഭരണവും എഴുത്തും:</strong> എഴുത്തുവിദ്യ (ഹൈറോഗ്ലിഫിക്സ്, ക്യൂണിഫോം), നിയമങ്ങൾ, കലണ്ടർ, പിരമിഡുകൾ പോലുള്ള നിർമ്മിതികൾ എന്നിവ വളർന്നു.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          }
+        ]
+      },
+
+      /* ---------------- CLASS 7 ENGLISH MEDIUM (A - E 705) ---------------- */
+      {
+        id: 'c7-em',
+        tabLabel: 'Class 7 (EM)',
+        headerTitle: 'Class 7 Social Science — English Medium (A – E 705)',
+        slides: [
+          {
+            title: 'Cover & Instructions',
+            short: 'Cover',
+            html: coverSlide({
+              badge: 'Class 7 • English Medium', code: 'E 705',
+              board: 'SAMAGRA SHIKSHA KERALA', exam: 'SUMMATIVE ASSESSMENT – II 2025-2026',
+              subject: 'SOCIAL SCIENCE', cls: 'Class : 7', paperCodeLabel: 'A – E 705', time: 'Time: 2 hrs 15 minutes',
+              instrTitle: 'Instructions',
+              instr: [
+                '15 minutes cool-off time is allotted for reading and understanding the questions and plan your answers.',
+                'You must answer all 6 questions and answer all the sub questions.',
+                'Questions <strong>1</strong> and <strong>4</strong> have two options (A &amp; B). You need to answer any one.'
+              ]
+            })
+          },
+          {
+            title: 'Q1 (A) Atmosphere',
+            short: 'Q1(A)',
+            html: `
+              <span class="slide-badge">Question 1 (A)</span>
+              <div class="main-question">1.(A) Based on temperature differences, the Earth's atmosphere is divided into 5 different layers.</div>
+              ${subQ('a) Which layer of the atmosphere can prevent ultraviolet rays from reaching the Earth.', opts(['A. Troposphere', 'B. Stratosphere', 'C. Mesosphere', 'D. Thermosphere']), '<strong>B. Stratosphere</strong> (The ozone layer in the stratosphere absorbs harmful ultraviolet rays.)')}
+              ${subQ('b) Why is it said that Troposphere is the most important layer among the atmospheric layers?', '', '<ul><li>Weather phenomena like cloud formation, rain, snow, wind, and lightning occur in this layer.</li><li>Dust particles and water vapour are abundant here, and it contains the air essential for all living beings.</li></ul>')}
+              ${subQ('c) Write the following layers of the atmosphere in order from the Earth\'s surface to upwards.', `<div style="text-align:center;"><div class="word-oval">Thermosphere, Troposphere<br/>Mesosphere, Stratosphere</div></div>`, '<strong>Troposphere &rarr; Stratosphere &rarr; Mesosphere &rarr; Thermosphere</strong>')}
+            `
+          },
+          {
+            title: 'Q1 (B) Earth\'s Interior',
+            short: 'Q1(B)',
+            html: `
+              <span class="slide-badge">Question 1 (B)</span><span class="slide-badge or-badge">OR Option</span>
+              <div class="main-question">1.(B) Humans have only been able to reach about 12 kilometers into the Earth's interior.</div>
+              ${subQ('a) Why can\'t we travel further into the Earth\'s interior?', '', 'Temperature and pressure increase tremendously with depth towards the interior of the Earth. Because of this extreme heat and immense pressure, humans and machines cannot go deeper.')}
+              ${subQ('b) What are the things that help us get more information about the interior of Earth?', '', '<ul><li>Materials ejected from volcanoes (lava, magma, gases, rocks)</li><li>Study of earthquake (seismic) waves</li><li>Deep mining and drilling rock samples</li></ul>')}
+              ${subQ('c) What parts of the Earth\'s interior make up the Lithosphere?', opts(['A. Outer core and Inner core', 'B. Mantle and Core', 'C. Continental Crust and Oceanic Crust', 'D. Crust and upper part of the Mantle']), '<strong>D. Crust and upper part of the Mantle</strong>')}
+            `
+          },
+          {
+            title: 'Q2 Discrimination',
+            short: 'Q2',
+            html: `
+              <span class="slide-badge">Question 2</span>
+              <div class="main-question">2. Discrimination hinders social progress.</div>
+              ${subQ('a) Article 14 of the Indian Constitution guarantees which right to citizens.', opts(['A. Freedom', 'B. Equality', 'C. Education', 'D. Movement']), '<strong>B. Equality</strong>')}
+              ${subQ('b) Prepare 4 placards with slogans that reflect the concept "A society that considers everyone".', '', '<ul><li><em>"Equality for All, Discrimination to None!"</em></li><li><em>"One Humanity, Equal Dignity — Leave No One Behind!"</em></li><li><em>"Respect Diversity, Build an Inclusive Society!"</em></li><li><em>"Every Voice Matters, Every Life Counts!"</em></li></ul>')}
+            `
+          },
+          {
+            title: 'Q3 Minerals',
+            short: 'Q3',
+            html: `
+              <span class="slide-badge">Question 3</span>
+              <div class="main-question">3. Minerals are metallic and non metallic compounds found in the Earth's crust.</div>
+              ${subQ('a) Which mineral is used to make aircraft?', opts(['A. Silica', 'B. Hematite', 'C. Diamond', 'D. Bauxite']), '<strong>D. Bauxite</strong> (Ore of aluminium, used in aircraft manufacturing)')}
+              ${subQ(
+                'b) Fill in the table with metallic, non metallic and fuel minerals.',
+                `<div class="word-box">Diamond, Hematite, Calamine, Coal, Silica</div>
+                 <table class="q-table"><thead><tr><th>Categories</th><th>Name of minerals</th></tr></thead><tbody>
+                 <tr><td>Metallic mineral</td><td>..................................</td></tr>
+                 <tr><td>Non – Metallic mineral</td><td>..................................</td></tr>
+                 <tr><td>Fuel minerals</td><td>..................................</td></tr></tbody></table>`,
+                `<table class="q-table"><thead><tr><th>Categories</th><th>Name of minerals</th></tr></thead><tbody>
+                 <tr><td>Metallic mineral</td><td><strong>Hematite, Calamine</strong></td></tr>
+                 <tr><td>Non – Metallic mineral</td><td><strong>Diamond, Silica</strong></td></tr>
+                 <tr><td>Fuel minerals</td><td><strong>Coal</strong></td></tr></tbody></table>`
+              )}
+            `
+          },
+          {
+            title: 'Q4 (A) Indian Subcontinent',
+            short: 'Q4(A)',
+            html: `
+              <span class="slide-badge">Question 4 (A)</span>
+              <div class="main-question">4.(A) Observe the outline of the Indian subcontinent.</div>
+              ${svgSubcontinentMap('en')}
+              ${subQ('a) What are the reasons for describing Indian subcontinent as a subcontinent?', '', '<ul><li>It is a vast landmass with diverse physiographic features (mountains, plains, plateaus, deserts, islands) and distinct climate like a continent.</li><li>High mountain ranges (Himalayas and Pamir) separate it geographically from the rest of Asia in the north, and seas/Indian Ocean surround it on three sides.</li><li>It possesses distinct cultural and geographical uniqueness.</li></ul>')}
+              ${subQ('b) Why are the Northern Indian plains fertile?', '', 'They are formed by the continuous deposition of nutrient-rich <strong>alluvial soil</strong> brought down by major Himalayan rivers such as the <strong>Indus, Ganga, and Brahmaputra</strong> and their tributaries.')}
+            `
+          },
+          {
+            title: 'Q4 (B) Rain Shadow Region',
+            short: 'Q4(B)',
+            html: `
+              <span class="slide-badge">Question 4 (B)</span><span class="slide-badge or-badge">OR Option</span>
+              <div class="main-question">4.(B) Observe the picture and answer the following questions.</div>
+              ${svgRainShadow('en')}
+              ${subQ('a) Describe what are Rain Shadow Regions based on the clues given in the picture.', '', 'When moisture-laden winds are obstructed by mountains, they rise along the windward side, cool, condense into clouds, and give heavy rainfall. As they cross to the opposite (leeward) side, they carry very little moisture and descend as dry winds, causing scanty rainfall. This dry area on the leeward side is called a <strong>Rain Shadow Region</strong>.')}
+              ${subQ('b) Why does Kerala have more rainfall than Tamil Nadu? Prepare a note.', '', 'During the South-West Monsoon, moisture-laden winds from the Arabian Sea are blocked by the <strong>Western Ghats</strong>. <strong>Kerala</strong> lies on the <strong>windward side</strong> of the Western Ghats and receives heavy rainfall. <strong>Tamil Nadu</strong> lies on the <strong>leeward (rain shadow) side</strong>, where the winds carry very little moisture, resulting in much less rainfall.')}
+              ${subQ('c) Which of the following crops need more rain?', opts(['A. Rice', 'B. Wheat', 'C. Cereals', 'D. Mustard']), '<strong>A. Rice</strong>')}
+            `
+          },
+          {
+            title: 'Q5 Decentralisation',
+            short: 'Q5',
+            html: `
+              <span class="slide-badge">Question 5</span>
+              <div class="main-question">5. Democracy becomes meaningful only when power is decentralised.</div>
+              ${subQ(
+                'a) Write the correct statements regarding decentralisation',
+                `<ol type="i" class="statement-list">
+                  <li>Only a certain class of people interfere in administrative matters.</li>
+                  <li>Importance given to local development.</li>
+                  <li>Development is limited to some areas.</li>
+                  <li>The public gains power and participation in governance.</li>
+                </ol>` + opts(['A. (ii and iv are correct)', 'B. (i and ii are correct)', 'C. (iii and iv are correct)', 'D. (i and iv are correct)']),
+                '<strong>A. (ii and iv are correct)</strong>'
+              )}
+              ${subQ('b) "The soul of India lies in the villages". What do these words of Gandhiji mean? Explain.', '', 'Gandhiji meant that since most Indians live in villages, the true progress of India depends on village development. Real democracy and self-reliance can be achieved only when villages are empowered through local self-governance (Gram Swaraj) so people solve local needs themselves.')}
+              ${subQ('c) Which article in the Indian Constitution deals with the formation of Panchayaths?', opts(['A. Article 14', 'B. Article 15', 'C. Article 40', 'D. Article 74']), '<strong>C. Article 40</strong>')}
+            `
+          },
+          {
+            title: 'Q6 Green Revolution',
+            short: 'Q6',
+            html: `
+              <span class="slide-badge">Question 6</span>
+              <div class="main-question">6. The Green Revolution brought about drastic changes in food production.</div>
+              ${svgGreenRevWeb('en')}
+              ${subQ(
+                'a) Prepare a note explaining the benefits of the Green Revolution using the indicators in the word web.',
+                '',
+                `<ul>
+                  <li><strong>Production of food grains:</strong> High-yielding variety (HYV) seeds massively increased food grain production (especially wheat and rice).</li>
+                  <li><strong>Use of fertilizers &amp; pesticides:</strong> Chemical fertilizers boosted crop yield, while pesticides protected crops from pests and diseases.</li>
+                  <li><strong>Use of water:</strong> Improved irrigation facilities ensured regular water supply for crops.</li>
+                  <li><strong>Self sufficiency in food:</strong> India achieved self-sufficiency in food and built reserve food stocks.</li>
+                  <li><strong>Import of food grains:</strong> Dependence on importing food grains from foreign countries decreased sharply.</li>
+                </ul>`
+              )}
+              ${subQ(
+                'b) Write the name of two government schemes that provide employment opportunities and income to adult members of low - income families.',
+                '',
+                `<ul><li><strong>Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGS)</strong></li><li><strong>Ayyankali Urban Employment Guarantee Scheme</strong></li></ul>`
+              )}
+            `
+          }
+        ]
+      },
+
+      /* ---------------- CLASS 7 MALAYALAM MEDIUM (A - 705) ---------------- */
+      {
+        id: 'c7-mm',
+        tabLabel: 'Class 7 (MM)',
+        headerTitle: 'ക്ലാസ് 7 സാമൂഹ്യശാസ്ത്രം — മലയാളം മീഡിയം (A – 705)',
+        slides: [
+          {
+            title: 'Cover & Instructions',
+            short: 'മുഖചിത്രം',
+            html: coverSlide({
+              badge: 'ക്ലാസ് 7 • മലയാളം മീഡിയം', code: '705',
+              board: 'സമഗ്ര ശിക്ഷാ കേരളം', exam: 'ആത്യന്തിക വിലയിരുത്തൽ II 2025-2026',
+              subject: 'സാമൂഹ്യശാസ്ത്രം', cls: 'ക്ലാസ്: 7', paperCodeLabel: 'A – 705', time: 'സമയം: 2 മണിക്കൂർ 15 മിനിറ്റ്',
+              instrTitle: 'നിർദേശങ്ങൾ',
+              instr: [
+                'ആകെ സമയത്തിന്റെ ആദ്യത്തെ 15 മിനിറ്റ് സമാശ്വാസ സമയമാണ്. ഈ സമയം ചോദ്യങ്ങൾ വായിച്ചുമനസ്സിലാക്കാനും ഉത്തരങ്ങൾ ആസൂത്രണം ചെയ്യാനും ഉപയോഗിക്കുക.',
+                '6 ചോദ്യങ്ങൾക്ക് ഉത്തരം എഴുതണം. ഓരോ ചോദ്യങ്ങളിലെയും ഉപചോദ്യങ്ങൾക്കെല്ലാം ഉത്തരം എഴുതണം.',
+                '<strong>1, 4</strong> ചോദ്യങ്ങൾക്ക് ചോയ്സ് ഉണ്ട്. ചോയ്സുള്ള ചോദ്യങ്ങളിൽ A, B എന്നീ പിരിവുകളിൽ ഒന്നിന് മാത്രം ഉത്തരം എഴുതിയാൽ മതി.'
+              ]
+            })
+          },
+          {
+            title: 'Q1 (A) അന്തരീക്ഷം',
+            short: 'ചോദ്യം 1(A)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 1 (A)</span>
+              <div class="main-question">1.(A) താപവ്യത്യാസത്തിന്റെ അടിസ്ഥാനത്തിൽ ഭൂമിയുടെ അന്തരീക്ഷത്തെ അഞ്ച് വ്യത്യസ്ത പാളികളാക്കി തിരിച്ചിരിക്കുന്നു.</div>
+              ${subQ('a) അൾട്രാവയലറ്റ് രശ്മികൾ ഭൂമിയിലെത്തുന്നത് തടഞ്ഞുനിർത്താനുള്ള സംവിധാനം അന്തരീക്ഷത്തിന്റെ ഏത് പാളിയിലാണുള്ളത്?', opts(['A. ട്രോപ്പോസ്ഫിയർ', 'B. സ്ട്രാറ്റോസ്ഫിയർ', 'C. മിസോസ്ഫിയർ', 'D. തെർമോസ്ഫിയർ']), '<strong>B. സ്ട്രാറ്റോസ്ഫിയർ</strong> (ഇവിടെയുള്ള ഓസോൺ പാളി അൾട്രാവയലറ്റ് രശ്മികളെ തടയുന്നു.)', 'ഉത്തരം കാണുക')}
+              ${subQ('b) അന്തരീക്ഷ പാളികളിൽ ഏറ്റവും പ്രാധാന്യമുള്ള പാളിയാണ് ട്രോപ്പോസ്ഫിയർ എന്ന് പറയാൻ കാരണമെന്ത്?', '', '<ul><li>മേഘരൂപീകരണം, മഴ, മഞ്ഞ്, കാറ്റ് തുടങ്ങിയ എല്ലാ അന്തരീക്ഷ പ്രതിഭാസങ്ങളും നടക്കുന്നത് ഈ പാളിയിലാണ്.</li><li>പൊടിപടലങ്ങളും നീരാവിയും ജീവജാലങ്ങൾക്ക് ആവശ്യമായ വായുവും കൂടുതലായി കാണപ്പെടുന്നതും ഇവിടെയാണ്.</li></ul>', 'ഉത്തരം കാണുക')}
+              ${subQ('c) താഴെ നൽകിയിരിക്കുന്ന അന്തരീക്ഷപാളികളെ ഭൗമോപരിതലത്തിൽ നിന്ന് മുകളിലേക്ക് എന്ന രീതിയിൽ ക്രമപ്പെടുത്തി എഴുതുക?', `<div style="text-align:center;"><div class="word-oval">തെർമോസ്ഫിയർ, ട്രോപ്പോസ്ഫിയർ<br/>എക്സോസ്ഫിയർ, സ്ട്രാറ്റോസ്ഫിയർ</div></div>`, '<strong>ട്രോപ്പോസ്ഫിയർ &rarr; സ്ട്രാറ്റോസ്ഫിയർ &rarr; തെർമോസ്ഫിയർ &rarr; എക്സോസ്ഫിയർ</strong>', 'ഉത്തരം കാണുക')}
+            `
+          },
+          {
+            title: 'Q1 (B) ഭൂമിയുടെ ഉള്ളറ',
+            short: 'ചോദ്യം 1(B)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 1 (B)</span><span class="slide-badge or-badge">അല്ലെങ്കിൽ</span>
+              <div class="main-question">1.(B) ഭൂമിയുടെ ഉള്ളറയിലേക്ക് ഏകദേശം 12 കിലോമീറ്റർ മാത്രമേ മനുഷ്യന് എത്തിപ്പെടാൻ സാധിച്ചിട്ടുള്ളൂ.</div>
+              ${subQ('a) ഭൂമിയുടെ ഉള്ളറയിലേക്ക് അധികദൂരം സഞ്ചരിക്കാൻ നമുക്ക് സാധിക്കാത്തത് എന്തുകൊണ്ട്?', '', 'ഭൂമിയുടെ ഉള്ളറയിലേക്ക് പോകുന്തോറും താപവും മർദ്ദവും വളരെയധികം വർധിക്കുന്നു. ഈ കഠിനമായ ചൂടും മർദ്ദവും കാരണം മനുഷ്യർക്കോ യന്ത്രങ്ങൾക്കോ കൂടുതൽ ആഴത്തിലേക്ക് പോകാൻ സാധിക്കില്ല.', 'ഉത്തരം കാണുക')}
+              ${subQ('b) ഭൂമിയുടെ ഉള്ളറയെ സംബന്ധിച്ച വിവരങ്ങൾ ലഭിക്കാൻ സഹായകമായ കാര്യങ്ങൾ എന്തെല്ലാം?', '', '<ul><li>അഗ്നിപർവ്വത സ്ഫോടനങ്ങളിലൂടെ പുറത്തുവരുന്ന വസ്തുക്കൾ</li><li>ഭൂകമ്പ തരംഗങ്ങളെക്കുറിച്ചുള്ള (Seismic waves) പഠനങ്ങൾ</li><li>ആഴത്തിലുള്ള ഖനനവും ഡ്രില്ലിംഗും വഴി ലഭിക്കുന്ന ശിലാസാമഗ്രികൾ</li></ul>', 'ഉത്തരം കാണുക')}
+              ${subQ('c) ഭൂമിയുടെ ഉള്ളറയിലെ ഏതൊക്കെ ഭാഗങ്ങൾ ചേർന്നതാണ് ശിലാമണ്ഡലം (ലിത്തോസ്ഫിയർ)?', opts(['A. പുറക്കാമ്പും അകക്കാമ്പും', 'B. മാന്റിലും കാമ്പും', 'C. വൻകര ഭൂവൽക്കവും സമുദ്രഭൂവൽക്കവും', 'D. ഭൂവൽക്കവും മാന്റിലിന്റെ ഉപരിഭാഗവും']), '<strong>D. ഭൂവൽക്കവും മാന്റിലിന്റെ ഉപരിഭാഗവും</strong>', 'ഉത്തരം കാണുക')}
+            `
+          },
+          {
+            title: 'Q2 വിവേചനങ്ങൾ',
+            short: 'ചോദ്യം 2',
+            html: `
+              <span class="slide-badge">ചോദ്യം 2</span>
+              <div class="main-question">2. വിവേചനങ്ങൾ സാമൂഹിക പുരോഗതിയെ തടസ്സപ്പെടുത്തുന്നു.</div>
+              ${subQ('a) ഇന്ത്യൻ ഭരണഘടനയുടെ അനുച്ഛേദം 14, പൗരൻമാർക്ക് ഏത് അവകാശമാണ് ഉറപ്പുവരുത്തുന്നത്?', opts(['A. സ്വാതന്ത്ര്യം', 'B. തുല്യത', 'C. വിദ്യാഭ്യാസം', 'D. സഞ്ചാരം']), '<strong>B. തുല്യത</strong>', 'ഉത്തരം കാണുക')}
+              ${subQ('b) “എല്ലാവരെയും പരിഗണിക്കുന്ന സമൂഹം” എന്ന ആശയം പ്രതിഫലിപ്പിക്കുന്ന സന്ദേശ വാക്യങ്ങൾ ഉൾപ്പെടുത്തി 4 പ്ലക്കാർഡുകൾ തയ്യാറാക്കുക.', '', '<ul><li><em>"എല്ലാവർക്കും തുല്യനീതി — വിവേചനരഹിത സമൂഹം!"</em></li><li><em>"മനുഷ്യരെല്ലാം തുല്യരാണ് — ആരെയും മാറ്റിനിർത്തരുത്!"</em></li><li><em>"വൈവിധ്യങ്ങളെ ആദരിക്കാം — ഒരുമയോടെ മുന്നേറാം!"</em></li><li><em>"തുല്യാവകാശങ്ങൾ, തുല്യ അവസരങ്ങൾ — എല്ലാവരെയും ഉൾക്കൊള്ളുന്ന നാട്!"</em></li></ul>', 'ഉത്തരം കാണുക')}
+            `
+          },
+          {
+            title: 'Q3 ധാതുക്കൾ',
+            short: 'ചോദ്യം 3',
+            html: `
+              <span class="slide-badge">ചോദ്യം 3</span>
+              <div class="main-question">3. ഭൂവൽക്കത്തിൽ കാണുന്ന ലോഹ, അലോഹ സംയുക്തങ്ങളാണ് ധാതുക്കൾ</div>
+              ${subQ('a) വിമാന നിർമ്മാണത്തിന് ഉപയോഗിക്കുന്ന ധാതു ഏത്?', opts(['A. സിലിക്ക', 'B. ഹേമറ്റൈറ്റ്', 'C. വജ്രം', 'D. ബോക്സൈറ്റ്']), '<strong>D. ബോക്സൈറ്റ്</strong>', 'ഉത്തരം കാണുക')}
+              ${subQ(
+                'b) നൽകിയിരിക്കുന്ന ലോഹ, അലോഹ, ഇന്ധന ധാതുക്കൾ തിരിച്ചറിഞ്ഞ് ശരിയായി പട്ടികപ്പെടുത്തുക.',
+                `<div style="text-align:center;"><div class="word-oval">വജ്രം, ഹേമറ്റൈറ്റ്,<br/>കലാമിൻ, കൽക്കരി, സിലിക്ക</div></div>
+                 <table class="q-table"><thead><tr><th>ധാതുവിഭാഗങ്ങൾ</th><th>ധാതുക്കളുടെ പേര്</th></tr></thead><tbody>
+                 <tr><td>ലോഹ ധാതുക്കൾ</td><td>..................................</td></tr>
+                 <tr><td>അലോഹ ധാതുക്കൾ</td><td>..................................</td></tr>
+                 <tr><td>ഇന്ധന ധാതുക്കൾ</td><td>..................................</td></tr></tbody></table>`,
+                `<table class="q-table"><thead><tr><th>ധാതുവിഭാഗങ്ങൾ</th><th>ധാതുക്കളുടെ പേര്</th></tr></thead><tbody>
+                 <tr><td>ലോഹ ധാതുക്കൾ</td><td><strong>ഹേമറ്റൈറ്റ്, കലാമിൻ</strong></td></tr>
+                 <tr><td>അലോഹ ധാതുക്കൾ</td><td><strong>വജ്രം, സിലിക്ക</strong></td></tr>
+                 <tr><td>ഇന്ധന ധാതുക്കൾ</td><td><strong>കൽക്കരി</strong></td></tr></tbody></table>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          },
+          {
+            title: 'Q4 (A) ഇന്ത്യൻ ഉപഭൂഖണ്ഡം',
+            short: 'ചോദ്യം 4(A)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 4 (A)</span>
+              <div class="main-question">4.(A) ഇന്ത്യൻ ഉപഭൂഖണ്ഡത്തിന്റെ രൂപരേഖ നിരീക്ഷിക്കൂ.</div>
+              ${svgSubcontinentMap('ml')}
+              ${subQ('a) ഇന്ത്യൻ ഉപഭൂഖണ്ഡത്തെ ഒരു ഉപഭൂഖണ്ഡമായി വിശേഷിപ്പിക്കാനുള്ള കാരണങ്ങൾ എന്തെല്ലാം?', '', '<ul><li>ഒരു ഭൂഖണ്ഡത്തിനുള്ളത് പോലെ പർവ്വതങ്ങൾ, സമതലങ്ങൾ, പീഠഭൂമികൾ, മരുഭൂമി, ദ്വീപുകൾ തുടങ്ങിയ വൈവിധ്യമാർന്ന ഭൂപ്രകൃതിയും കാലാവസ്ഥയും ഇവിടെയുണ്ട്.</li><li>വടക്ക് ഹിമാലയ പർവ്വതനിരകൾ ഏഷ്യയുടെ ഇതര ഭാഗങ്ങളിൽ നിന്ന് ഇതിനെ ഭൂമിശാസ്ത്രപരമായി വേർതിരിക്കുന്നു; മൂന്ന് വശവും സമുദ്രങ്ങളാൽ ചുറ്റപ്പെട്ടിരിക്കുന്നു.</li><li>സവിശേഷമായ സാംസ്കാരികവും ഭൂമിശാസ്ത്രപരവുമായ തനിമ പുലർത്തുന്നു.</li></ul>', 'ഉത്തരം കാണുക')}
+              ${subQ('b) ഉത്തരേന്ത്യൻ സമതലങ്ങൾ ഫലഭൂയിഷ്ഠമാകാൻ കാരണമെന്ത്?', '', 'ഹിമാലയൻ നദികളായ <strong>സിന്ധു, ഗംഗ, ബ്രഹ്മപുത്ര</strong> എന്നിവയും അവയുടെ പോഷകനദികളും ഒഴുക്കിക്കൊണ്ടുവന്ന് നിക്ഷേപിച്ച പോഷകസമൃദ്ധമായ <strong>എക്കൽ മണ്ണ് (Alluvial soil)</strong> കൊണ്ടാണ് ഉത്തരേന്ത്യൻ സമതലങ്ങൾ രൂപപ്പെട്ടിരിക്കുന്നത്.', 'ഉത്തരം കാണുക')}
+            `
+          },
+          {
+            title: 'Q4 (B) മഴനിഴൽ പ്രദേശം',
+            short: 'ചോദ്യം 4(B)',
+            html: `
+              <span class="slide-badge">ചോദ്യം 4 (B)</span><span class="slide-badge or-badge">അല്ലെങ്കിൽ</span>
+              <div class="main-question">4.(B) ചിത്രം നിരീക്ഷിച്ച് ചോദ്യങ്ങൾക്ക് ഉത്തരം എഴുതുക.</div>
+              ${svgRainShadow('ml')}
+              ${subQ('a) നൽകിയിരിക്കുന്ന ചിത്രത്തിലെ സൂചനകളുടെ അടിസ്ഥാനത്തിൽ മഴനിഴൽ പ്രദേശങ്ങൾ എന്താണെന്ന് വിശദമാക്കുക.', '', 'ഈർപ്പം നിറഞ്ഞ കാറ്റുകളെ പർവ്വതങ്ങൾ തടയുമ്പോൾ അവ കാറ്റ് വീശുന്ന വശത്തുകൂടി ഉയർന്ന് തണുത്ത് മേഘങ്ങളായി മാറി കനത്ത മഴ നൽകുന്നു. മറുവശത്തേക്ക് കടക്കുന്ന കാറ്റിൽ ഈർപ്പം വളരെ കുറവായിരിക്കും. അതിനാൽ പർവ്വതത്തിന്റെ മറുവശത്ത് മഴ വളരെ കുറവ് മാത്രം ലഭിക്കുന്ന പ്രദേശങ്ങളെ <strong>മഴനിഴൽ പ്രദേശങ്ങൾ (Rain Shadow Regions)</strong> എന്ന് പറയുന്നു.', 'ഉത്തരം കാണുക')}
+              ${subQ('b) തമിഴ്നാടിനേക്കാൾ കേരളത്തിൽ ധാരാളം മഴ ലഭിക്കുന്നത് എന്തുകൊണ്ട്? കുറിപ്പ് തയ്യാറാക്കുക.', '', 'തെക്കുപടിഞ്ഞാറൻ മൺസൂൺ കാലത്ത് അറബിക്കടലിൽ നിന്ന് വരുന്ന നീരാവി നിറഞ്ഞ കാറ്റുകളെ <strong>പശ്ചിമഘട്ടം</strong> തടയുന്നു. പശ്ചിമഘട്ടത്തിന്റെ <strong>കാറ്റ് വീശുന്ന വശത്താണ് (Windward side) കേരളം</strong> സ്ഥിതിചെയ്യുന്നത് എന്നതിനാൽ കേരളത്തിൽ ധാരാളം മഴ ലഭിക്കുന്നു. എന്നാൽ <strong>തമിഴ്നാട് പശ്ചിമഘട്ടത്തിന്റെ മഴനിഴൽ പ്രദേശത്തായതിനാൽ</strong> അവിടെ മഴ കുറവാണ്.', 'ഉത്തരം കാണുക')}
+              ${subQ('c) താഴെ പറയുന്നവയിൽ കൂടുതൽ മഴ ആവശ്യമുള്ള വിള ഏത്?', opts(['A. നെല്ല്', 'B. ഗോതമ്പ്', 'C. പയറുവർഗ്ഗങ്ങൾ', 'D. കടുക്']), '<strong>A. നെല്ല്</strong>', 'ഉത്തരം കാണുക')}
+            `
+          },
+          {
+            title: 'Q5 അധികാര വികേന്ദ്രീകരണം',
+            short: 'ചോദ്യം 5',
+            html: `
+              <span class="slide-badge">ചോദ്യം 5</span>
+              <div class="main-question">5. അധികാരം വികേന്ദ്രീകരിക്കപ്പെടുമ്പോഴാണ് ജനാധിപത്യം അർത്ഥപൂർണ്ണമാകുന്നത്</div>
+              ${subQ(
+                'a) അധികാരവികേന്ദ്രീകരണവുമായി ബന്ധപ്പെട്ട് നൽകിയിരിക്കുന്ന പ്രസ്താവനകളിൽ ശരിയായവ എഴുതുക.',
+                `<ol type="i" class="statement-list">
+                  <li>ചില പ്രത്യേക വിഭാഗം ആളുകൾ മാത്രം ഭരണകാര്യങ്ങളിൽ ഇടപെടുന്നു.</li>
+                  <li>പ്രാദേശിക വികസനത്തിന് പ്രാധാന്യം നൽകുന്നു.</li>
+                  <li>വികസനം ചില ഭാഗങ്ങളിൽമാത്രം ഒതുങ്ങിനിൽക്കുന്നു.</li>
+                  <li>പൊതുജനങ്ങൾക്ക് ഭരണകാര്യങ്ങളിൽ അധികാരവും പങ്കാളിത്തവും ലഭിക്കുന്നു.</li>
+                </ol>` + opts(['A. (ii ഉം iv ഉം ശരി)', 'B. (i ഉം ii ഉം ശരി)', 'C. (iii ഉം iv ഉം ശരി)', 'D. (i ഉം iv ഉം ശരി)']),
+                '<strong>A. (ii ഉം iv ഉം ശരി)</strong>',
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ('b) “ഇന്ത്യയുടെ ആത്മാവ് ഗ്രാമങ്ങളിലാണ് കുടികൊള്ളുന്നത്” ഗാന്ധിജിയുടെ ഈ വാക്കുകൾ എന്താണ് അർത്ഥമാക്കുന്നത്? വിശദമാക്കുക.', '', 'ഇന്ത്യയിലെ ഭൂരിഭാഗം ജനങ്ങളും ഗ്രാമങ്ങളിലാണ് ജീവിക്കുന്നത് എന്നതിനാൽ ഗ്രാമങ്ങളുടെ വികസനത്തിലൂടെയും സ്വയംപര്യാപ്തതയിലൂടെയും മാത്രമേ ഇന്ത്യയുടെ യഥാർത്ഥ പുരോഗതി സാധ്യമാകൂ എന്നാണ് ഗാന്ധിജി ഉദ്ദേശിച്ചത്. പ്രാദേശിക സ്വയംഭരണത്തിലൂടെ (ഗ്രാമസ്വരാജ്) ജനങ്ങൾക്ക് ഭരണത്തിൽ പങ്കാളിത്തം ലഭിക്കുമ്പോഴാണ് ജനാധിപത്യം അർത്ഥപൂർണ്ണമാകുന്നത്.', 'ഉത്തരം കാണുക')}
+              ${subQ('c) ഇന്ത്യൻ ഭരണഘടനയിൽ പഞ്ചായത്തുകളുടെ രൂപീകരണത്തെക്കുറിച്ച് പ്രതിപാദിക്കുന്ന അനുച്ഛേദം ഏത്?', opts(['A. അനുച്ഛേദം 14', 'B. അനുച്ഛേദം 15', 'C. അനുച്ഛേദം 40', 'D. അനുച്ഛേദം 74']), '<strong>C. അനുച്ഛേദം 40</strong>', 'ഉത്തരം കാണുക')}
+            `
+          },
+          {
+            title: 'Q6 ഹരിതവിപ്ലവം',
+            short: 'ചോദ്യം 6',
+            html: `
+              <span class="slide-badge">ചോദ്യം 6</span>
+              <div class="main-question">6. ഹരിതവിപ്ലവം ഭക്ഷ്യോൽപ്പാദന രംഗത്ത് കുതിച്ചുചാട്ടമുണ്ടാക്കി.</div>
+              ${svgGreenRevWeb('ml')}
+              ${subQ(
+                'a) പദസൂര്യനിലെ സൂചനകളിൽ നിന്നും ഹരിതവിപ്ലവത്തിന്റെ നേട്ടങ്ങൾ വിശദമാക്കുന്ന കുറിപ്പ് തയ്യാറാക്കുക.',
+                '',
+                `<ul>
+                  <li><strong>ഭക്ഷ്യധാന്യങ്ങളുടെ ഉൽപാദനം:</strong> അത്യുൽപാദന ശേഷിയുള്ള വിത്തുകളുടെ ഉപയോഗത്തിലൂടെ ഭക്ഷ്യധാന്യങ്ങളുടെ (ഗോതമ്പ്, നെല്ല്) ഉൽപ്പാദനം ഗണ്യമായി വർധിച്ചു.</li>
+                  <li><strong>രാസവളങ്ങളുടെയും കീടനാശിനികളുടെയും ഉപയോഗം:</strong> രാസവളങ്ങൾ വിളവ് കൂട്ടാനും കീടനാശിനികൾ വിളകളെ രോഗങ്ങളിൽ നിന്ന് സംരക്ഷിക്കാനും സഹായിച്ചു.</li>
+                  <li><strong>ജല ഉപയോഗം:</strong> ജലസേചന സൗകര്യങ്ങൾ വിപുലപ്പെടുത്തിയതോടെ കൃഷിക്ക് കൃത്യമായി ജലം ലഭ്യമായി.</li>
+                  <li><strong>ഭക്ഷ്യസ്വയം പര്യാപ്തത:</strong> ഉൽപ്പാദനം കൂടിയതോടെ ഇന്ത്യ ഭക്ഷ്യകാര്യത്തിൽ സ്വയംപര്യാപ്തത നേടി.</li>
+                  <li><strong>ഭക്ഷ്യധാന്യങ്ങളുടെ ഇറക്കുമതി:</strong> വിദേശരാജ്യങ്ങളിൽ നിന്നുള്ള ഭക്ഷ്യധാന്യ ഇറക്കുമതി ഗണ്യമായി കുറയ്ക്കാൻ സാധിച്ചു.</li>
+                </ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+              ${subQ(
+                'b) താഴ്ന്ന വരുമാനമുള്ള കുടുംബങ്ങളിലെ പ്രായപൂർത്തിയായ അംഗങ്ങൾക്ക് തൊഴിൽ അവസരങ്ങളും വരുമാനവും ലഭിക്കുന്ന രണ്ട് സർക്കാർ പദ്ധതികളുടെ പേര് എഴുതുക.',
+                '',
+                `<ul><li><strong>മഹാത്മാഗാന്ധി ദേശീയ ഗ്രാമീണ തൊഴിലുറപ്പ് പദ്ധതി (MGNREGS)</strong></li><li><strong>അയ്യങ്കാളി നഗര തൊഴിലുറപ്പ് പദ്ധതി</strong></li></ul>`,
+                'ഉത്തരം കാണുക'
+              )}
+            `
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       4. APP STATE, NAVIGATION & AUTO-HIDE HEADER CONTROLLER
+       ===================================================================== */
+    const paperTabsEl = document.getElementById('paperTabs');
+    const slideContainer = document.getElementById('slideContainer');
+    const slideDots = document.getElementById('slideDots');
+    const headerTitle = document.getElementById('headerTitle');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const topbar = document.getElementById('topbar');
+    const topSensor = document.getElementById('topSensor');
+    const revealTab = document.getElementById('revealTab');
+    const pinBtn = document.getElementById('pinBtn');
+
+    let currentPaperIdx = 0;
+    let currentSlideIdx = 0;
+    let isPinned = false;
+    let isHoveringTop = false;
+    let hideTimer = null;
+    let lastScrollY = window.scrollY;
+
+    // Render top paper switcher pills
+    PAPERS.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'paper-pill' + (idx === 0 ? ' active' : '');
+      btn.textContent = p.tabLabel;
+      btn.onclick = () => selectPaper(idx);
+      paperTabsEl.appendChild(btn);
+    });
+
+    function selectPaper(paperIdx) {
+      paperTabsEl.children[currentPaperIdx].classList.remove('active');
+      currentPaperIdx = paperIdx;
+      paperTabsEl.children[currentPaperIdx].classList.add('active');
+      currentSlideIdx = 0;
+      buildDots();
+      renderSlide();
+    }
+
+    function buildDots() {
+      slideDots.innerHTML = '';
+      PAPERS[currentPaperIdx].slides.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'dot-btn' + (idx === currentSlideIdx ? ' active' : '');
+        btn.textContent = s.short;
+        btn.title = s.title;
+        btn.onclick = () => goToSlide(idx);
+        slideDots.appendChild(btn);
+      });
+    }
+
+    function renderSlide() {
+      const paper = PAPERS[currentPaperIdx];
+      const slide = paper.slides[currentSlideIdx];
+      slideContainer.innerHTML = slide.html;
+      // Re-trigger slide transition animation cleanly
+      slideContainer.style.animation = 'none';
+      slideContainer.offsetHeight;
+      slideContainer.style.animation = '';
+
+      headerTitle.textContent = paper.headerTitle;
+      slideCounter.textContent = `Slide ${currentSlideIdx + 1} of ${paper.slides.length} — ${slide.title}`;
+
+      Array.from(slideDots.children).forEach((d, i) => d.classList.toggle('active', i === currentSlideIdx));
+      prevBtn.disabled = currentSlideIdx === 0;
+      nextBtn.disabled = currentSlideIdx === paper.slides.length - 1;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showHeader(true);
+    }
+
+    function goToSlide(idx) {
+      const total = PAPERS[currentPaperIdx].slides.length;
+      currentSlideIdx = Math.max(0, Math.min(total - 1, idx));
+      renderSlide();
+    }
+
+    function changeSlide(step) {
+      goToSlide(currentSlideIdx + step);
+    }
+
+    function toggleAnswer(btn) {
+      const box = btn.nextElementSibling;
+      const isVisible = box.classList.toggle('visible');
+      btn.classList.toggle('open', isVisible);
+      const isML = PAPERS[currentPaperIdx].id.endsWith('mm');
+      btn.textContent = isVisible ? (isML ? 'ഉത്തരം മറയ്ക്കുക' : 'Hide Answer') : (isML ? 'ഉത്തരം കാണുക' : 'Show Answer');
+    }
+
+    function toggleSlideAnswers(show) {
+      const isML = PAPERS[currentPaperIdx].id.endsWith('mm');
+      slideContainer.querySelectorAll('.ans-toggle-btn').forEach(btn => {
+        const box = btn.nextElementSibling;
+        box.classList.toggle('visible', show);
+        btn.classList.toggle('open', show);
+        btn.textContent = show ? (isML ? 'ഉത്തരം മറയ്ക്കുക' : 'Hide Answer') : (isML ? 'ഉത്തരം കാണുക' : 'Show Answer');
+      });
+    }
+
+    /* -------- Auto-Hide & Unhide Header Logic -------- */
+    function hideHeader() {
+      if (isPinned || isHoveringTop) return;
+      topbar.classList.add('header-hidden');
+      revealTab.classList.add('visible');
+    }
+
+    function showHeader(scheduleAutoHide = true) {
+      topbar.classList.remove('header-hidden');
+      revealTab.classList.remove('visible');
+      clearTimeout(hideTimer);
+      if (scheduleAutoHide && !isPinned && !isHoveringTop) {
+        hideTimer = setTimeout(hideHeader, 3000);
+      }
+    }
+
+    function togglePinHeader() {
+      isPinned = !isPinned;
+      pinBtn.classList.toggle('pinned', isPinned);
+      pinBtn.textContent = isPinned ? 'Pinned' : 'Auto-Hide: ON';
+      if (isPinned) showHeader(false);
+      else showHeader(true);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      if (e.clientY <= 44) {
+        isHoveringTop = true;
+        showHeader(false);
+      } else if (isHoveringTop && e.clientY > 105) {
+        isHoveringTop = false;
+        showHeader(true);
+      }
+    });
+
+    topbar.addEventListener('mouseenter', () => { isHoveringTop = true; showHeader(false); });
+    topbar.addEventListener('mouseleave', () => { isHoveringTop = false; showHeader(true); });
+    topSensor.addEventListener('mouseenter', () => { isHoveringTop = true; showHeader(false); });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > lastScrollY + 6 && y > 40) {
+        clearTimeout(hideTimer);
+        hideHeader();
+      } else if (y < lastScrollY - 6 || y <= 12) {
+        showHeader(true);
+      }
+      lastScrollY = y;
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key.toLowerCase() === 'h') {
+        if (topbar.classList.contains('header-hidden')) showHeader(true);
+        else hideHeader();
+      }
+    });
+
+    // Boot
+    buildDots();
+    renderSlide();
+  </script>
+</body>
+</html>
